@@ -3,13 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BANXX — Jia Yi Hong</title>
+    <title>BANXX – Jia Yi Hong</title>
+    <meta name="description" content="A 2nd place case competition strategy for taking BANXX, a Canadian open banking platform, into U.S. medical debt, starting with a Utah pilot.">
+    <meta name="theme-color" content="#0a0a0f">
+    <link rel="canonical" href="https://www.jiayihong.ca/banxx-case-study.html">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Jia Yi Hong">
+    <meta property="og:title" content="BANXX – Jia Yi Hong">
+    <meta property="og:description" content="A 2nd place case competition strategy for taking BANXX, a Canadian open banking platform, into U.S. medical debt, starting with a Utah pilot.">
+    <meta property="og:url" content="https://www.jiayihong.ca/banxx-case-study.html">
+    <meta property="og:image" content="https://www.jiayihong.ca/images/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jia Yi Hong, product designer and growth">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261231">
+    <style>
+        /* four phones: one row on desktop, two by two on mobile */
+        .banxx-screens {
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        }
+    </style>
 </head>
 <body>
+    <a href="#main" class="skip-link">skip to content</a>
     <header class="global-nav">
         <a href="index.html" class="nav-brand">jiayi.</a>
         <nav>
@@ -20,15 +42,15 @@
         </nav>
     </header>
 
-    <canvas id="star-canvas"></canvas>
-    <img src="images/background_gradient.svg" id="background-gradient" alt="Background Gradient">
+    <canvas id="star-canvas" aria-hidden="true"></canvas>
+    <img src="images/background_gradient.svg" id="background-gradient" alt="">
 
     <div class="case-study-wrapper">
         <div class="case-study-layout">
             <!-- Pinned Sticky TOC Sidebar -->
             <aside class="sticky-toc-container">
                 <a href="index.html#work" class="toc-back-link">← all work</a>
-                <nav class="sticky-toc">
+                <nav class="sticky-toc" aria-label="Sections">
                     <a href="#context" class="toc-link active"><span class="toc-num">01</span> context</a>
                     <a href="#problem" class="toc-link"><span class="toc-num">02</span> problem</a>
                     <a href="#process" class="toc-link"><span class="toc-num">03</span> process</a>
@@ -38,14 +60,14 @@
             </aside>
 
             <!-- Main Case Study Content -->
-            <main class="case-study-main">
+            <main id="main" class="case-study-main">
                 <header class="case-hero">
-                    <h1 class="case-title">BANXX: Leveraging Open Banking to Solve U.S. Medical Debt</h1>
-                    <p class="case-subtitle">A market entry and product strategy leveraging open banking infrastructure to bridge patient payment relief with healthcare provider revenue.</p>
+                    <h1 class="case-title">BANXX: Using Open Banking to Tackle U.S. Medical Debt</h1>
+                    <p class="case-subtitle">A U.S. market entry strategy that skips the crowded personal finance market and starts where patients, providers and insurers are all losing money.</p>
                     <div class="case-meta-grid">
                         <div class="meta-col">
                             <span class="meta-label">Role</span>
-                            <span class="meta-val">GTM Strategist & Designer</span>
+                            <span class="meta-val">GTM Strategist &amp; Designer</span>
                         </div>
                         <div class="meta-col">
                             <span class="meta-label">Award</span>
@@ -64,86 +86,100 @@
                     <!-- Outcome-First Summary Box -->
                     <div class="hero-outcome-box">
                         <div class="outcome-tag">⚡ Key Outcome</div>
-                        <div class="outcome-statement">Awarded 2nd Place in Consulting Competition for a U.S. market entry strategy targeting the  medical debt market through an embedded open banking sandbox and compliance autopilot.</div>
+                        <div class="outcome-statement">Our team placed 2nd with a plan to enter the U.S. through its $195 billion medical debt problem: open banking embedded with healthcare providers, piloted first in Utah.</div>
                     </div>
                 </header>
 
-                <div class="cover-image-container" style="margin-bottom: 48px;">
-                    <img src="images/Case Covers/BANXX.jpg" alt="Banxx Cover" class="case-img" style="margin: 0;">
+                <div class="case-cover">
+                    <img src="images/Case%20Covers/BANXX.jpg" alt="BANXX logo beside the app home screen, which shows a health savings balance, medication savings and an incoming order" class="case-img" width="960" height="540">
                 </div>
 
                 <!-- 01 Context -->
                 <section id="context" class="case-section">
                     <div class="section-tag">01 Context</div>
-                    <h2 class="section-heading">The U.S. Market Challenge</h2>
+                    <h2 class="section-heading">A Canadian platform needed a way into the U.S.</h2>
                     <div class="section-body">
-                        <p>Our mandate was to take BANXX, a Canadian white-label open banking platform, and launch it into the highly competitive, heavily regulated United States financial market.</p>
-                        <p>Entering the U.S. as a generic personal finance app meant competing directly with incumbents like Chime, Mint, and Credit Karma across 50 distinct state regulatory jurisdictions. We needed a defensible, high-pain wedge.</p>
+                        <p>My team was asked to take BANXX, a Canadian white-label open banking platform, into the United States, where regulation often kills foreign fintechs.</p>
+                        <blockquote class="case-pullquote">I needed a wedge where our technology could solve a human need rather than be another dashboard.</blockquote>
                     </div>
                 </section>
 
                 <!-- 02 Problem -->
                 <section id="problem" class="case-section">
                     <div class="section-tag">02 Problem</div>
-                    <h2 class="section-heading">Market Analysis: The  Medical Debt Crisis</h2>
+                    <h2 class="section-heading">Personal finance was saturated. Medical debt wasn't.</h2>
                     <div class="section-body">
-                        <p>A Blue Ocean analysis uncovered massive friction in the U.S. healthcare payer market: Americans hold over  billion in medical debt, leading to catastrophic patient defaults and provider revenue leakage.</p>
                         <div class="section-card">
-                            <p>• Over 2 million Americans fail to renew health coverage due to billing complexity and unexpected out-of-pocket costs.</p>
-                            <p style="margin-bottom: 0;">• Healthcare providers write off billions annually because patients lack structured, transparent installment options.</p>
+                            <h3 class="card-heading">Red ocean: general fintech</h3>
+                            <p>Chime, Mint and Credit Karma already dominated, and a general banking product meant 50 different state money transmission laws.</p>
                         </div>
-                        <img src="case%20studies/BANXX/Overhaul%20%20(2).jpg" alt="Overhaul Analysis" class="case-img">
+                        <div class="section-card">
+                            <h3 class="card-heading is-accent">Blue ocean: healthcare payments</h3>
+                            <p>The U.S. holds over $195 billion in medical debt, and providers lose revenue to it. Insurers lose too: 2 million Americans failed to renew health plans due to cost and confusion.</p>
+                        </div>
+                        <figure class="case-figure">
+                            <img src="case%20studies/BANXX/Overhaul%20%20(2).jpg" alt="Decision matrix plotting four industries by impact and feasibility. Healthcare insurance and bills sits highest on both, ahead of e-commerce, transportation and telecommunications" class="case-img" width="960" height="540" loading="lazy" decoding="async">
+                            <figcaption class="case-caption">Our decision matrix. Healthcare scored best on impact and feasibility combined.</figcaption>
+                        </figure>
                     </div>
                 </section>
 
                 <!-- 03 Process -->
                 <section id="process" class="case-section">
                     <div class="section-tag">03 Process</div>
-                    <h2 class="section-heading">Strategic Positioning & Compliance</h2>
+                    <h2 class="section-heading">We built around the regulation instead of racing past it</h2>
                     <div class="section-body">
-                        <p>We designed BANXX not as an independent consumer bank, but as an <strong>embedded financial infrastructure layer</strong> integrated directly into healthcare payer portals.</p>
-                        <p>To overcome stringent HIPAA and FDCPA regulations, we architected an automated compliance monitor (EY Risk Navigator) that dynamically adapts to state-level consumer lending laws.</p>
+                        <p>We positioned BANXX as a layer embedded with healthcare providers and insurers, not as another consumer bank. That meant HIPAA, FDCPA and rules that vary by state, so two decisions made the plan workable:</p>
+                        <ul class="section-list">
+                            <li><strong>Partner for compliance.</strong> BANXX would partner with EY Risk Navigator to monitor state-specific regulations in real time, protecting insurers that offer products like medical loans.</li>
+                            <li><strong>Start in one state.</strong> I built the rollout around Utah's regulatory sandbox, where fintechs can test products with state laws temporarily waived.</li>
+                        </ul>
                     </div>
                 </section>
 
                 <!-- 04 Solution -->
                 <section id="solution" class="case-section">
                     <div class="section-tag">04 Solution</div>
-                    <h2 class="section-heading">The BANXX Healthcare Ecosystem</h2>
+                    <h2 class="section-heading">Help patients pick the right plan, then prove it in Utah</h2>
                     <div class="section-body">
                         <div class="section-card">
-                            <h3 style="color: white; margin-bottom: 6px;">1. Embedded Cash-Flow Insurance Matching</h3>
-                            <p>Analyzes real-time patient cash flows via open banking APIs to recommend optimal coverage tiers, preventing under-insurance defaults.</p>
+                            <h3 class="card-heading">1. Recommendations based on real cash flow</h3>
+                            <p>BANXX reads a patient's cash flow and medical history, then recommends the most cost-effective insurance plan, so fewer people fall into the "under-insured" trap that leads to bankruptcy.</p>
                         </div>
                         <div class="section-card">
-                            <h3 style="color: white; margin-bottom: 6px;">2. Regulatory Sandbox Rollout (Utah Pilot)</h3>
-                            <p>Launched in Utah's fintech regulatory sandbox (0–6 months) to test underwriting algorithms under waived compliance overhead before national expansion.</p>
+                            <h3 class="card-heading">2. A phased rollout</h3>
+                            <p><strong>Pilot (months 0–6):</strong> test with a mid-sized insurer in Utah without the full compliance cost.</p>
+                            <p><strong>Scale (months 18–36):</strong> once proven, expand to Massachusetts, a healthcare innovation hub, then nationally.</p>
                         </div>
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 24px;">
-                            <img src="case%20studies/BANXX/BANXX1.png" alt="Banxx Feature 1" class="case-img" style="margin: 0;">
-                            <img src="case%20studies/BANXX/BANXX2.png" alt="Banxx Feature 2" class="case-img" style="margin: 0;">
-                            <img src="case%20studies/BANXX/BANXX3.png" alt="Banxx Feature 3" class="case-img" style="margin: 0;">
-                            <img src="case%20studies/BANXX/BANXX4.png" alt="Banxx Feature 4" class="case-img" style="margin: 0;">
-                        </div>
+                        <figure class="case-figure">
+                            <div class="case-img-grid banxx-screens">
+                                <img src="case%20studies/BANXX/BANXX1.png" alt="BANXX home screen with a $2,345 health savings balance, medication savings, an incoming order and recommended insurance plans" class="case-img" width="393" height="852" loading="lazy" decoding="async">
+                                <img src="case%20studies/BANXX/BANXX2.png" alt="Prescriptions screen suggesting a switch that saves $36 a month, above a list of medications with insurance coverage and price" class="case-img" width="393" height="852" loading="lazy" decoding="async">
+                                <img src="case%20studies/BANXX/BANXX3.png" alt="Finance screen comparing Citibank and Chase loans for an operation by monthly payment, total repayable and APR" class="case-img" width="393" height="852" loading="lazy" decoding="async">
+                                <img src="case%20studies/BANXX/BANXX4.png" alt="Finance screen with a progress ring showing 83% of the monthly health savings goal reached and a prompt to add $140 for employer matching" class="case-img" width="393" height="852" loading="lazy" decoding="async">
+                            </div>
+                            <figcaption class="case-caption">The patient app: home, prescription savings, loan comparison and health savings.</figcaption>
+                        </figure>
                     </div>
                 </section>
 
                 <!-- 05 Outcome -->
                 <section id="outcome" class="case-section">
                     <div class="section-tag">05 Outcome</div>
-                    <h2 class="section-heading">Competition Result & Impact</h2>
+                    <h2 class="section-heading">2nd place, for a wedge rather than another dashboard</h2>
                     <div class="section-body">
-                        <p>The strategy earned 2nd Place among nationwide consulting teams, praised by judges for identifying an untapped vertical wedge in medical debt rather than fighting saturated consumer fintechs.</p>
+                        <p>The strategy earned our team <strong>2nd place</strong>. It was a competition proposal, so the Utah pilot is a plan and not a shipped result.</p>
+                        <p>The whole plan rests on where it starts: one industry with a clear pain, and one state built for testing.</p>
                     </div>
                 </section>
 
-                <!-- Previous / Next Study Pagination -->
-                <nav class="study-pagination">
-                    <a href="bucket-case-study.html" class="pagination-btn">
+                <!-- Unlisted strategy cases loop among themselves -->
+                <nav class="study-pagination" aria-label="More case studies">
+                    <a href="starbucks-case-study.html" class="pagination-btn">
                         <span class="pagination-label">← Previous Case Study</span>
-                        <span class="pagination-title">Buckets</span>
+                        <span class="pagination-title">Starbucks</span>
                     </a>
-                    <a href="1220-case-study.html" class="pagination-btn" style="text-align: right;">
+                    <a href="1220-case-study.html" class="pagination-btn is-next">
                         <span class="pagination-label">Next Case Study →</span>
                         <span class="pagination-title">The Fritter Shop</span>
                     </a>
@@ -152,6 +188,11 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <footer class="site-footer">
+        <p>thanks for scrolling. let's talk.</p>
+        <nav aria-label="Contact"><a href="mailto:jiayihong52@gmail.com">[email]</a> <a href="https://www.linkedin.com/in/jiayiihong/" target="_blank" rel="noopener noreferrer">[linkedin]</a> <a href="https://x.com/jiayiihong" target="_blank" rel="noopener noreferrer">[x]</a> <a href="https://github.com/jiayiihong25" target="_blank" rel="noopener noreferrer">[github]</a></nav>
+    </footer>
+
+    <script src="script.js?v=20261231"></script>
 </body>
 </html>

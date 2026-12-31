@@ -4,42 +4,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Strategy – JiaYi Hong</title>
+    <title>Strategy – Jia Yi Hong</title>
+    <meta name="description" content="Three case competition strategies: BANXX (2nd place), The Fritter Shop (1st of 400+) and Starbucks (2nd place).">
+    <meta name="theme-color" content="#0a0a0f">
+    <link rel="canonical" href="https://www.jiayihong.ca/strategy.html">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Jia Yi Hong">
+    <meta property="og:title" content="Strategy – Jia Yi Hong">
+    <meta property="og:description" content="Three case competition strategies: BANXX (2nd place), The Fritter Shop (1st of 400+) and Starbucks (2nd place).">
+    <meta property="og:url" content="https://www.jiayihong.ca/strategy.html">
+    <meta property="og:image" content="https://www.jiayihong.ca/images/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jia Yi Hong, product designer and growth">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,600&family=Manrope:wght@500;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=20261231">
     <style>
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: #0B0E14;
-            overflow-y: auto;
-        }
-
-        #star-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        #background-gradient {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            z-index: 0;
-            pointer-events: none;
-        }
-
         .strategy-container {
             position: relative;
             z-index: 10;
@@ -56,9 +41,10 @@
         .strategy-title {
             font-family: "Manrope", sans-serif;
             font-size: 14px;
+            font-weight: 500;
             font-style: italic;
-            color: rgba(203, 209, 220, 0.6);
-            margin-bottom: 12px;
+            color: rgba(203, 209, 220, 0.75);
+            margin: 0 0 12px;
             display: inline-block;
             backdrop-filter: blur(2px);
             text-shadow: 0 0 2px #CBD1DC;
@@ -69,7 +55,7 @@
         .strategy-subtitle {
             font-family: "Manrope", sans-serif;
             font-size: 14px;
-            color: rgba(203, 209, 220, 0.5);
+            color: rgba(203, 209, 220, 0.75);
             max-width: 480px;
             margin: 0 auto;
             line-height: 1.5;
@@ -123,7 +109,7 @@
             font-family: "Manrope", sans-serif;
             font-size: 14px;
             font-weight: 700;
-            color: rgba(255, 255, 255, 0.35);
+            color: rgba(255, 255, 255, 0.55);
             min-width: 28px;
             padding-top: 4px;
             transition: color 0.3s ease;
@@ -142,7 +128,7 @@
             font-size: 24px;
             font-weight: 600;
             color: #ffffff;
-            margin-bottom: 6px;
+            margin: 0 0 6px;
             line-height: 1.2;
         }
 
@@ -150,7 +136,7 @@
             font-family: "Manrope", sans-serif;
             font-size: 11px;
             font-weight: 500;
-            color: rgba(203, 209, 220, 0.55);
+            color: rgba(203, 209, 220, 0.7);
             text-transform: uppercase;
             letter-spacing: 0.04em;
             margin-bottom: 10px;
@@ -173,10 +159,15 @@
             border-top: 1px solid rgba(255, 255, 255, 0.06);
         }
 
+        .strategy-back {
+            margin-top: 40px;
+            text-align: center;
+        }
+
         .strategy-case-arrow {
             font-family: "Manrope", sans-serif;
             font-size: 20px;
-            color: rgba(255, 255, 255, 0.35);
+            color: rgba(255, 255, 255, 0.55);
             padding-top: 6px;
             transition: color 0.3s ease, transform 0.3s ease;
         }
@@ -206,9 +197,11 @@
             }
         }
     </style>
+
 </head>
 
 <body>
+    <a href="#main" class="skip-link">skip to content</a>
     <header class="global-nav">
         <a href="index.html" class="nav-brand">jiayi.</a>
         <nav>
@@ -218,56 +211,60 @@
             </ul>
         </nav>
     </header>
-    <canvas id="star-canvas"></canvas>
-    <img src="images/background_gradient.svg" id="background-gradient" alt="Background Gradient">
+    <canvas id="star-canvas" aria-hidden="true"></canvas>
+    <img src="images/background_gradient.svg" id="background-gradient" alt="">
 
-    <div class="strategy-container">
+    <main id="main" class="strategy-container">
         <div class="strategy-header">
-            <div class="strategy-title"><i># Strategy</i></div>
-            <p class="strategy-subtitle">Business strategy, growth frameworks, and product thinking across three distinct case studies.</p>
+            <h1 class="strategy-title"># Strategy</h1>
+            <p class="strategy-subtitle">Three case competitions, three podium finishes: a market entry, a franchise plan and a product concept.</p>
         </div>
 
         <div class="strategy-cases">
             <a href="banxx-case-study.html" class="strategy-case-card">
-                <span class="strategy-case-num">06</span>
+                <span class="strategy-case-num" aria-hidden="true">01</span>
                 <div class="strategy-case-body">
-                    <div class="strategy-case-name">BANXX</div>
-                    <div class="strategy-case-meta">Strategy · Open Banking · 2024</div>
-                    <div class="strategy-case-desc">Leveraging open banking to support American patients with medical debt.</div>
-                    <div class="strategy-case-outcome">Outcome: financial management framework bridging patient care & debt relief</div>
+                    <h2 class="strategy-case-name">BANXX</h2>
+                    <div class="strategy-case-meta">Market Entry · Open Banking · 2024</div>
+                    <div class="strategy-case-desc">Taking a Canadian open banking platform into the U.S. through its $195 billion medical debt problem.</div>
+                    <div class="strategy-case-outcome">2nd place, Tech Consulting Case Comp</div>
                 </div>
-                <span class="strategy-case-arrow">→</span>
+                <span class="strategy-case-arrow" aria-hidden="true">→</span>
             </a>
 
             <a href="1220-case-study.html" class="strategy-case-card">
-                <span class="strategy-case-num">07</span>
+                <span class="strategy-case-num" aria-hidden="true">02</span>
                 <div class="strategy-case-body">
-                    <div class="strategy-case-name">The Fritter Shop</div>
+                    <h2 class="strategy-case-name">The Fritter Shop</h2>
                     <div class="strategy-case-meta">Franchise Strategy · Business Growth · 2024</div>
-                    <div class="strategy-case-desc">Scaling a London local Dutch bakery through franchising across Ontario.</div>
-                    <div class="strategy-case-outcome">Outcome: scalable franchise operation model & visual brand expansion strategy</div>
+                    <div class="strategy-case-desc">Growing a local Dutch bakery across Ontario without burning out its founder.</div>
+                    <div class="strategy-case-outcome">1st place of 400+ participants, Ivey 1220/1299E Case Competition</div>
                 </div>
-                <span class="strategy-case-arrow">→</span>
+                <span class="strategy-case-arrow" aria-hidden="true">→</span>
             </a>
 
             <a href="starbucks-case-study.html" class="strategy-case-card">
-                <span class="strategy-case-num">08</span>
+                <span class="strategy-case-num" aria-hidden="true">03</span>
                 <div class="strategy-case-body">
-                    <div class="strategy-case-name">Starbucks</div>
-                    <div class="strategy-case-meta">Product Strategy · Gamification · 2024</div>
-                    <div class="strategy-case-desc">Gamifying the digital Starbucks experience to increase food attachment rates.</div>
-                    <div class="strategy-case-outcome">Outcome: interactive moment-based reward engine driving cross-category sales</div>
+                    <h2 class="strategy-case-name">Starbucks</h2>
+                    <div class="strategy-case-meta">Product Strategy · Gamification · 2025</div>
+                    <div class="strategy-case-desc">Giving Gen Z a reason to add food to their Starbucks drink order.</div>
+                    <div class="strategy-case-outcome">2nd place, Toronto Case Summit 2025</div>
                 </div>
-                <span class="strategy-case-arrow">→</span>
+                <span class="strategy-case-arrow" aria-hidden="true">→</span>
             </a>
         </div>
 
-        <div style="text-align: center; margin-top: 40px;">
+        <div class="strategy-back">
             <a href="index.html#work" class="back-link">[back]</a>
         </div>
-    </div>
+    </main>
 
-    <script src="script.js"></script>
+    <footer class="site-footer">
+        <p>thanks for scrolling. let's talk.</p>
+        <nav aria-label="Contact"><a href="mailto:jiayihong52@gmail.com">[email]</a> <a href="https://www.linkedin.com/in/jiayiihong/" target="_blank" rel="noopener noreferrer">[linkedin]</a> <a href="https://x.com/jiayiihong" target="_blank" rel="noopener noreferrer">[x]</a> <a href="https://github.com/jiayiihong25" target="_blank" rel="noopener noreferrer">[github]</a></nav>
+    </footer>
+
+    <script src="script.js?v=20261231"></script>
 </body>
-
 </html>

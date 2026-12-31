@@ -3,13 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wundr — Jia Yi Hong</title>
+    <title>Wundr – Jia Yi Hong</title>
+    <meta name="description" content="A UofTHacks 13 project where kids sketch, speak and score their own 2D RPG, and their study notes become the battles.">
+    <meta name="theme-color" content="#0a0a0f">
+    <link rel="canonical" href="https://www.jiayihong.ca/wundr-case-study.html">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Jia Yi Hong">
+    <meta property="og:title" content="Wundr – Jia Yi Hong">
+    <meta property="og:description" content="A UofTHacks 13 project where kids sketch, speak and score their own 2D RPG, and their study notes become the battles.">
+    <meta property="og:url" content="https://www.jiayihong.ca/wundr-case-study.html">
+    <meta property="og:image" content="https://www.jiayihong.ca/images/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jia Yi Hong, product designer and growth">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261231">
 </head>
 <body>
+    <a href="#main" class="skip-link">skip to content</a>
     <header class="global-nav">
         <a href="index.html" class="nav-brand">jiayi.</a>
         <nav>
@@ -20,15 +36,15 @@
         </nav>
     </header>
 
-    <canvas id="star-canvas"></canvas>
-    <img src="images/background_gradient.svg" id="background-gradient" alt="Background Gradient">
+    <canvas id="star-canvas" aria-hidden="true"></canvas>
+    <img src="images/background_gradient.svg" id="background-gradient" alt="">
 
     <div class="case-study-wrapper">
         <div class="case-study-layout">
             <!-- Pinned Sticky TOC Sidebar -->
             <aside class="sticky-toc-container">
                 <a href="index.html#work" class="toc-back-link">← all work</a>
-                <nav class="sticky-toc">
+                <nav class="sticky-toc" aria-label="On this page">
                     <a href="#context" class="toc-link active"><span class="toc-num">01</span> context</a>
                     <a href="#problem" class="toc-link"><span class="toc-num">02</span> problem</a>
                     <a href="#process" class="toc-link"><span class="toc-num">03</span> process</a>
@@ -38,10 +54,10 @@
             </aside>
 
             <!-- Main Case Study Content -->
-            <main class="case-study-main">
+            <main id="main" class="case-study-main">
                 <header class="case-hero">
                     <h1 class="case-title">Wundr: Turning Passive Screen Time into Active Co-Creation</h1>
-                    <p class="case-subtitle">An AI-powered design suite empowering parents and children to co-create personalized, educational 2D RPGs from study materials.</p>
+                    <p class="case-subtitle">An AI design studio where a child and a parent turn study notes into a 2D RPG the child designs.</p>
                     <div class="case-meta-grid">
                         <div class="meta-col">
                             <span class="meta-label">Role</span>
@@ -64,36 +80,37 @@
                     <!-- Outcome-First Summary Box -->
                     <div class="hero-outcome-box">
                         <div class="outcome-tag">⚡ Key Outcome</div>
-                        <div class="outcome-statement">Built a working generative AI workflow and multi-modal creative studio that bridges the homework-play gap, transforming children from passive media consumers into active game creators.</div>
+                        <div class="outcome-statement">Our team of 4 built a working demo: a child designs the hero, world and soundtrack, and a parent’s study notes become the battles.</div>
                     </div>
                 </header>
 
-                <div class="video-container" style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; margin-bottom: 48px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1);">
-                    <iframe src="https://www.youtube.com/embed/GxmkrsxYAS0?rel=0&enablejsapi=1" title="YouTube video player" loading="lazy"
-                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <div class="case-cover">
+                    <div class="video-frame">
+                        <iframe src="https://www.youtube-nocookie.com/embed/GxmkrsxYAS0?rel=0" title="Wundr demo video from UofTHacks 13" width="560" height="315" loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
                 </div>
 
                 <!-- 01 Context -->
                 <section id="context" class="case-section">
                     <div class="section-tag">01 Context</div>
-                    <h2 class="section-heading">Background & Opportunity</h2>
+                    <h2 class="section-heading">The problem isn’t the hours online. It’s how they’re spent.</h2>
                     <div class="section-body">
-                        <p>The theme of UofTHacks13 was identity. While brainstorming, we identified a concerning trend: the average middle school child spends 5+ hours online every day. The fundamental friction is not the time spent, but the passive nature of that consumption. Most children’s apps capture attention without inspiring creative agency.</p>
-                        <p><strong>Wundr</strong> is an AI-powered design tool that gives children autonomy, allowing them to turn schoolwork alongside their parents into custom playable RPG worlds.</p>
+                        <p>The theme of UofTHacks 13 was identity. While brainstorming, I ran into a statistic: the average middle school child spends 5+ hours online every day. But most children's apps are built to capture attention, not to help kids create an identity of their own.</p>
+                        <p><strong>Wundr</strong> gives a child an AI design team to turn schoolwork into a world they made themselves.</p>
                     </div>
                 </section>
 
                 <!-- 02 Problem -->
                 <section id="problem" class="case-section">
                     <div class="section-tag">02 Problem</div>
-                    <h2 class="section-heading">The "IKEA Effect" & Complexity Barrier</h2>
+                    <h2 class="section-heading">Would kids care more about a game they built?</h2>
                     <div class="section-body">
-                        <p>The "IKEA effect" reveals that people value products significantly more if they helped create them. If a child designs their own game rather than playing a pre-made one, their emotional investment in the educational content multiplies.</p>
+                        <p>Have you ever felt more fulfilled when you built an IKEA bed all by yourself? That's the "IKEA effect." My hypothesis was that a child who designed their own game would care more about the boring educational part of it too.</p>
                         <div class="section-card">
-                            <p><strong>1. Engine Complexity:</strong> Game engines like Unity or Godot have steep learning curves inaccessible to 7-year-olds.</p>
-                            <p style="margin-bottom: 0;"><strong>2. The Parent Gap:</strong> Parents struggle to turn static study worksheets into engaging family activities.</p>
+                            <p><strong>1. Game engines are too complex.</strong> Unity and Godot aren't made for a 7-year-old.</p>
+                            <p><strong>2. Homework and play live apart.</strong> Parents find that gap hard to bridge.</p>
                         </div>
                     </div>
                 </section>
@@ -101,20 +118,20 @@
                 <!-- 03 Process -->
                 <section id="process" class="case-section">
                     <div class="section-tag">03 Process</div>
-                    <h2 class="section-heading">The 3-Booth Creative Journey</h2>
+                    <h2 class="section-heading">Three booths, so no child faces a blank page</h2>
                     <div class="section-body">
-                        <p>To eliminate "blank page syndrome," we structured the child's workflow into three guided interactive booths with speech-to-text input:</p>
+                        <p>Ask a child to "make a game" and they might freeze. So I split the journey into three guided booths. Typing is also hard for young kids, so I put a microphone in every booth. A 6-year-old who struggles with a keyboard still has full creative control.</p>
                         <div class="section-card">
-                            <h3 style="color: white; margin-bottom: 6px;">1. The Character Designer</h3>
-                            <p>A dual-input canvas captures child sketches and handwriting, transforming scribbles into animated walking pixel sprites.</p>
+                            <h3 class="card-heading">1. The Character Designer: from sketch to sprite</h3>
+                            <p>I didn't want kids to pick a skin from a gallery. They describe a hero or draw one, and their own scribble becomes a walking sprite, like the Hello Kitty one in our demo.</p>
                         </div>
                         <div class="section-card">
-                            <h3 style="color: white; margin-bottom: 6px;">2. The World Designer</h3>
-                            <p>Descriptive natural language prompts generate custom 2D tilemaps with themed assets (beaches, castles, space).</p>
+                            <h3 class="card-heading">2. The World Designer: from a sentence to a map</h3>
+                            <p>A child says "I love beaches" and gets a custom 2D map with palm trees and crashing waves.</p>
                         </div>
                         <div class="section-card">
-                            <h3 style="color: white; margin-bottom: 6px;">3. The Sound Designer</h3>
-                            <p>Translates emotional descriptors into curated ambient chiptune audio tracks to complete sensory immersion.</p>
+                            <h3 class="card-heading">3. The Sound Designer: from a feeling to a soundtrack</h3>
+                            <p>A child asks for a "cool, excited tone" and auditions several generated tracks.</p>
                         </div>
                     </div>
                 </section>
@@ -122,28 +139,28 @@
                 <!-- 04 Solution -->
                 <section id="solution" class="case-section">
                     <div class="section-tag">04 Solution</div>
-                    <h2 class="section-heading">The Parent Portal & Battle Challenges</h2>
+                    <h2 class="section-heading">Study notes become the battles</h2>
                     <div class="section-body">
-                        <p>For parents, the workflow is effortless: paste study notes (math, history, vocabulary) into the Parent Portal. An adaptive age-difficulty selector parses the content into in-game "Battle Challenges" that players must answer to progress through the story.</p>
+                        <p>A parent pastes study notes, like math or history, into the Parent Portal. I designed a difficulty selector, from ages 0 to 11+, so the AI turns them into "Battle Challenges" that suit the child's age. Answering them is how the child moves through the story.</p>
                     </div>
                 </section>
 
                 <!-- 05 Outcome -->
                 <section id="outcome" class="case-section">
                     <div class="section-tag">05 Outcome</div>
-                    <h2 class="section-heading">Conclusion & Reflections</h2>
+                    <h2 class="section-heading">The demo works. Whether kids learn more is still open.</h2>
                     <div class="section-body">
-                        <p>Wundr demonstrated how generative AI can convert passive screen time into collaborative, creative learning. By lowering creation friction to a child's natural vocabulary, we unlocked a new medium for family co-creation.</p>
+                        <p>We set out to turn a child from a consumer into a creator, and the demo does that: a sketch, a sentence and a feeling become a game they can play. What a hackathon demo can't show is whether the IKEA effect carries over to the homework. That's still a hypothesis.</p>
                     </div>
                 </section>
 
                 <!-- Previous / Next Study Pagination -->
-                <nav class="study-pagination">
+                <nav class="study-pagination" aria-label="More case studies">
                     <a href="plover-case-study.html" class="pagination-btn">
                         <span class="pagination-label">← Previous Case Study</span>
                         <span class="pagination-title">Plover</span>
                     </a>
-                    <a href="strava-case-study.html" class="pagination-btn" style="text-align: right;">
+                    <a href="strava-case-study.html" class="pagination-btn is-next">
                         <span class="pagination-label">Next Case Study →</span>
                         <span class="pagination-title">Strava</span>
                     </a>
@@ -152,6 +169,16 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <footer class="site-footer">
+        <p>thanks for scrolling. let's talk.</p>
+        <nav aria-label="Contact">
+            <a href="mailto:jiayihong52@gmail.com">[email]</a>
+            <a href="https://www.linkedin.com/in/jiayiihong/" target="_blank" rel="noopener noreferrer">[linkedin]</a>
+            <a href="https://x.com/jiayiihong" target="_blank" rel="noopener noreferrer">[x]</a>
+            <a href="https://github.com/jiayiihong25" target="_blank" rel="noopener noreferrer">[github]</a>
+        </nav>
+    </footer>
+
+    <script src="script.js?v=20261231"></script>
 </body>
 </html>

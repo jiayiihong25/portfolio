@@ -2,39 +2,54 @@
 <html lang="en">
 
 <head>
-    <script>
-        // Must run before the browser restores scroll position (which happens
-        // very early, before body scripts run) — otherwise a plain reload, or
-        // hitting back, can land mid-page instead of the hero.
-        if ('scrollRestoration' in history) {
-            history.scrollRestoration = 'manual';
-        }
-        function forceScrollTop() {
-            if (window.location.hash !== '#work') {
-                window.scrollTo(0, 0);
-            }
-        }
-        forceScrollTop();
-        // Belt-and-suspenders: some browsers apply their scroll restoration
-        // after this point (post-layout/paint), silently overriding the
-        // reset above, so reassert it once more after load settles.
-        window.addEventListener('load', forceScrollTop);
-        window.addEventListener('DOMContentLoaded', forceScrollTop);
-        setTimeout(forceScrollTop, 0);
-        setTimeout(forceScrollTop, 100);
-    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JiaYi Hong</title>
+    <title>Jia Yi Hong – product designer &amp; growth</title>
+    <meta name="description" content="Jia Yi Hong designs and builds consumer products: Plover (a progress bar for desk work), Wundr, Buckets and a Strava concept.">
+    <meta name="theme-color" content="#0a0a0f">
+    <link rel="canonical" href="https://www.jiayihong.ca/">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Jia Yi Hong">
+    <meta property="og:title" content="Jia Yi Hong – product designer &amp; growth">
+    <meta property="og:description" content="Jia Yi Hong designs and builds consumer products: Plover (a progress bar for desk work), Wundr, Buckets and a Strava concept.">
+    <meta property="og:url" content="https://www.jiayihong.ca/">
+    <meta property="og:image" content="https://www.jiayihong.ca/images/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Night sky over a blue mountain with the words: hi, i'm jiayi. a designer and growth hacker who loves building for consumers">
+    <meta name="twitter:card" content="summary_large_image">
+    <script>
+        // A fresh visit or reload starts at the hero. Going back (e.g. from a
+        // case study) returns to the card the visitor left from.
+        // Runs in the head because browsers restore scroll very early.
+        (function () {
+            const [entry] = performance.getEntriesByType('navigation');
+            window.isBackNavigation = !!entry && entry.type === 'back_forward';
+            history.scrollRestoration = window.isBackNavigation ? 'auto' : 'manual';
+            if (window.isBackNavigation || window.location.hash) return;
+
+            // Some browsers restore scroll after layout anyway, so reassert the
+            // top after load, unless the visitor has already started moving.
+            let moved = false;
+            ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type =>
+                window.addEventListener(type, () => { moved = true; }, { once: true, passive: true }));
+            const toTop = () => { if (!moved) window.scrollTo({ top: 0, behavior: 'instant' }); };
+            window.addEventListener('DOMContentLoaded', toTop);
+            window.addEventListener('load', toTop);
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,600&family=Manrope:wght@500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20260926">
+    <link rel="stylesheet" href="styles.css?v=20261231">
 </head>
 
 <body>
+    <a href="#work" class="skip-link">skip to content</a>
     <header class="global-nav">
         <a href="index.html" class="nav-brand">jiayi.</a>
         <nav>
@@ -46,13 +61,13 @@
     </header>
 
     <div id="hero-bg-layer">
-        <canvas id="star-canvas"></canvas>
-        <img src="images/background_gradient.svg" id="background-gradient" alt="Background Gradient">
+        <canvas id="star-canvas" aria-hidden="true"></canvas>
+        <img src="images/background_gradient.svg" id="background-gradient" alt="">
         <picture>
             <source media="(max-width: 768px)" srcset="images/Mountain1.webp">
             <source media="(min-width: 769px) and (max-width: 1366px) and (orientation: landscape)"
                 srcset="images/Mountain2.webp">
-            <img src="images/mountain.webp" id="mountain" alt="Mountain">
+            <img src="images/mountain.webp" id="mountain" alt="">
         </picture>
     </div>
 
@@ -60,87 +75,87 @@
     <section id="hero">
         <div id="text">
             <p class="line-1">hi,</p>
-            <p class="line-2"><span class="im-text">i'm</span> <a href="about.html" class="jiayi-text">jiayi.</a></p>
+            <h1 class="line-2"><span class="im-text">i'm</span> <a href="about.html" class="jiayi-text">jiayi.</a></h1>
             <p class="line-3">
-                <span class="line-3-glow">a designer and growth hacker who loves building for consumers</span>
+                <span class="line-3-glow" aria-hidden="true">a designer and growth hacker who loves building for consumers</span>
                 <span class="line-3-text">a designer and growth hacker who loves building for consumers</span>
             </p>
         </div>
-        <button id="unlock-work-btn" class="scroll-cue">selected work ↓</button>
+        <button type="button" id="unlock-work-btn" class="scroll-cue">selected work ↓</button>
     </section>
 
     <!-- Work Section -->
     <main id="work">
-        <div class="work-section-header"># selected work</div>
+        <h2 class="work-section-header"># selected work</h2>
 
         <!-- Tier 1: 4 Featured Product Design Studies (2x2 Grid) -->
         <div class="featured-grid">
             <a href="plover-case-study.html" class="featured-card">
                 <div class="featured-card-img-wrapper">
-                    <video loop muted playsinline preload="none" poster="images/posters/plover-demo.webp">
+                    <video loop muted playsinline preload="none" aria-hidden="true" poster="images/posters/plover-demo.webp">
                         <source src="Plover-Demo.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="featured-card-content">
                     <div class="card-num-meta">
                         <span class="card-num">01</span>
-                        <span class="card-meta">Product Design · 2025–2026</span>
+                        <span class="card-meta">Product Design &amp; Build · 2025–2026</span>
                     </div>
                     <h3 class="card-title">Plover</h3>
-                    <p class="card-desc">Designing an intuitive, modern product experience tailored for intentional user workflows and clarity.</p>
-                    <div class="card-outcome">Outcome: streamlined interaction framework reducing user workflow friction</div>
+                    <p class="card-desc">A desktop app that breaks a vague goal into steps, then fills a progress bar while you do the work. Fitbit rings, but for a thesis draft.</p>
+                    <div class="card-outcome">Outcome: designed and built from scratch into a working desktop app</div>
                 </div>
             </a>
 
             <div class="featured-card is-locked">
                 <div class="featured-card-img-wrapper">
-                    <video loop muted playsinline preload="none" poster="images/posters/content-pipeline-loop.webp">
-                        <source src="Content Pipeline Loop.mp4" type="video/mp4">
+                    <video loop muted playsinline preload="none" aria-hidden="true" poster="images/posters/content-pipeline-loop.webp">
+                        <source src="Content%20Pipeline%20Loop.mp4" type="video/mp4">
                     </video>
+                    <span class="locked-label">case study coming soon</span>
                 </div>
                 <div class="featured-card-content">
                     <div class="card-num-meta">
                         <span class="card-num">02</span>
-                        <span class="card-meta">Product Design · AI Interaction · 2025–2026</span>
-                        <span class="badge-wip">🔒 In Progress</span>
+                        <span class="card-meta">AI Product · 2025–2026</span>
+                        <span class="badge-wip">In progress</span>
                     </div>
                     <h3 class="card-title">Blaze</h3>
-                    <p class="card-desc">An intelligent performance tool empowering contextual comprehension and rapid workflows through AI.</p>
-                    <div class="card-outcome">Outcome: interactive conversational UI driving active recall and real-time comprehension</div>
+                    <p class="card-desc">An AI tool for understanding context and getting through work faster.</p>
                 </div>
             </div>
 
             <a href="wundr-case-study.html" class="featured-card">
                 <div class="featured-card-img-wrapper">
-                    <video loop muted playsinline preload="none" poster="images/posters/wundr-hero-loop.webp">
-                        <source src="Wundr Hero Loop.mp4" type="video/mp4">
+                    <video loop muted playsinline preload="none" aria-hidden="true" poster="images/posters/wundr-hero-loop.webp">
+                        <source src="Wundr%20Hero%20Loop.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="featured-card-content">
                     <div class="card-num-meta">
                         <span class="card-num">03</span>
-                        <span class="card-meta">0→1 Concept · Team of 4 · 2025</span>
+                        <span class="card-meta">0→1 Concept · UofTHacks 13</span>
                     </div>
                     <h3 class="card-title">Wundr</h3>
-                    <p class="card-desc">An AI game design studio for parents and children to co-create educational games together.</p>
-                    <div class="card-outcome">Outcome: generative AI workflow enabling rapid prototype game generation for families</div>
+                    <p class="card-desc">An AI game studio where kids sketch a hero, describe a world and pick a soundtrack, and the study notes a parent pastes in become the battles.</p>
+                    <div class="card-outcome">Outcome: a working demo, built by our team of 4 at UofTHacks 13</div>
                 </div>
             </a>
 
             <a href="strava-case-study.html" class="featured-card">
                 <div class="featured-card-img-wrapper">
-                    <video loop muted playsinline preload="none" poster="images/posters/strava-gradient-loop.webp">
-                        <source src="Strava Gradient Loop.mp4" type="video/mp4">
+                    <video loop muted playsinline preload="none" aria-hidden="true" poster="images/posters/strava-gradient-loop.webp">
+                        <source src="Strava%20Gradient%20Loop.mp4" type="video/mp4">
                     </video>
                 </div>
                 <div class="featured-card-content">
                     <div class="card-num-meta">
                         <span class="card-num">04</span>
-                        <span class="card-meta">Product Design · Self-directed · 2025 · 3 weeks</span>
+                        <span class="card-meta">Self-directed · 3 weeks · 2025–2026</span>
                     </div>
                     <h3 class="card-title">Strava</h3>
-                    <p class="card-desc">Redefining the pre-activity experience for intermittent Strava users to overcome the mental activation barrier.</p>
-                    <div class="card-outcome">Outcome: a 1-tap start flow & live group status loop tested with 8 lapsed users</div>
+                    <p class="card-desc">What if Strava showed up before the workout? A concept for the 15 minutes when on-and-off athletes tend to skip: tap once, and friends see you lacing up.</p>
+                    <div class="card-outcome">Outcome: a PRD and interactive prototype, shaped by interviews with intermittent athletes</div>
                 </div>
             </a>
         </div>
@@ -151,62 +166,63 @@
                 <span class="compact-num">05</span>
                 <div class="compact-main">
                     <h3>Buckets</h3>
-                    <div class="compact-meta">Product Design · Digital Interaction · 2024</div>
+                    <div class="compact-meta">Research &amp; Design · 2024</div>
                 </div>
                 <div class="compact-details">
-                    <span class="compact-desc">Lowering the barrier to entry for genuine human interaction through a digital medium.</span>
-                    <span class="compact-outcome">Outcome: high-trust social discovery protocol tested across college communities</span>
+                    <span class="compact-desc">A friendship app that matches people by how deep they are into a hobby, not by photos, and swaps texting for short video updates.</span>
+                    <span class="compact-outcome">Outcome: designathon finalist, grounded in 11 interviews with students and young adults</span>
                 </div>
                 <span class="compact-arrow">→</span>
             </a>
         </div>
         <!-- Tier 3: Graphic Design (3-column masonry gallery) -->
-        <div class="work-section-header"># graphic design</div>
+        <h2 class="work-section-header"># graphic design</h2>
+        <p class="work-section-intro">event posters, vlog covers and merch for Western's CSA, plus a set of university announcement posts.</p>
         <div class="graphic-masonry">
             <div class="graphic-masonry-item">
-                <img src="images/Graphics Portfolio/csa vlogs - summer 2025.webp" alt="CSA VLOGS" loading="lazy">
+                <img src="images/Graphics%20Portfolio/csa%20vlogs%20-%20summer%202025.webp" alt="“csa vlogs” cover: cut-out photos of Selina and Gloria over a night skyline and a small-town street, with red and blue stars" width="1000" height="1778" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics Portfolio/bar night.webp" alt="Bar Night" loading="lazy">
+                <img src="images/Graphics%20Portfolio/bar%20night.webp" alt="Poster for the Western Voice launch party, Bar Night at Lost Love: a purple microphone over neon signs, $10 wristbands, Saturday, Jan 25th" width="1000" height="1000" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics Portfolio/Western Voice - Fall 2024.webp" alt="Western Voice - Fall 2024" loading="lazy">
+                <img src="images/Graphics%20Portfolio/Western%20Voice%20-%20Fall%202024.webp" alt="Western Voice auditions poster: a vintage microphone bursting through ink-wash paper, with brush lettering and booth dates for Nov 4 to 8" width="1000" height="1000" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics Portfolio/wv ap.webp" alt="WV AP" loading="lazy">
+                <img src="images/Graphics%20Portfolio/wv%20ap.webp" alt="Lost Love Bar Night poster for the Western Voice after party: pink type and circles over a neon-lit bar photo, dated 02.08.2025" width="1000" height="1000" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics Portfolio/bobaboardgames.webp" alt="Boba Board Games" loading="lazy">
+                <img src="images/Graphics%20Portfolio/bobaboardgames.webp" alt="Boba &amp; Boardgames poster in grainy black and white: a cup of bubble tea, a stack of board games and playing cards, for Friday, March 21" width="1000" height="1000" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics Portfolio/csa vlogs.webp" alt="CSA VLOGS - Summer 2025" loading="lazy">
+                <img src="images/Graphics%20Portfolio/csa%20vlogs.webp" alt="“csa vlogs” cover: cut-out photos of Kevin and Clara over the Toronto skyline and a lit-up bridge at night, with red and blue stars" width="1000" height="1778" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics Portfolio/IMG_6596.webp" alt="Graphic design piece" loading="lazy">
+                <img src="images/Graphics%20Portfolio/IMG_6596.webp" alt="Collage announcing Liyu for Computer Science at McMaster University: ransom-note name, cut-out portrait, campus photo and mascot on crumpled paper" width="1000" height="1000" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics Portfolio/IMG_6616 (1).webp" alt="Graphic design piece" loading="lazy">
+                <img src="images/Graphics%20Portfolio/IMG_6616%20(1).webp" alt="Collage announcing Ashley for Business and D1 Fencing at the University of Notre Dame: ransom-note name, cut-out portrait, fencers and fried chicken" width="1000" height="1000" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics Portfolio/IMG_6635 (1).webp" alt="Graphic design piece" loading="lazy">
+                <img src="images/Graphics%20Portfolio/IMG_6635%20(1).webp" alt="Collage announcing Hunter for Civil Engineering at the University of Waterloo: ransom-note name, cut-out portrait, frisbee and lion mascot" width="1000" height="1000" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics Portfolio/IMG_6755 (1).webp" alt="Graphic design piece" loading="lazy">
+                <img src="images/Graphics%20Portfolio/IMG_6755%20(1).webp" alt="Collage announcing Sherlyn for Life Science at the University of Toronto: ransom-note name, cut-out portrait with a drink, violin and dumbbells" width="1000" height="1000" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics Portfolio/IMG_7823 (1).webp" alt="Graphic design piece" loading="lazy">
+                <img src="images/Graphics%20Portfolio/IMG_7823%20(1).webp" alt="Collage announcing Chloe for Biochemistry at the University of Waterloo: ransom-note name, cut-out mirror selfie, pasta, camera and lion mascot" width="1000" height="1000" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics Portfolio/IMG_7935 (1).webp" alt="Graphic design piece" loading="lazy">
+                <img src="images/Graphics%20Portfolio/IMG_7935%20(1).webp" alt="Collage announcing Jaydon for Planning at the University of Waterloo: ransom-note name, cut-out portrait in birthday glasses, bike and lion mascot" width="1000" height="1000" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics Portfolio/FINANCE_1.webp" alt="Finance" loading="lazy">
+                <img src="images/Graphics%20Portfolio/FINANCE_1.webp" alt="CSA finance team graphic: three people giving thumbs up under tall magenta “Finance” type, with dragon fruit and a $100 bill" width="1000" height="1249" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics Portfolio/CSA_MERCH_FINAL.webp" alt="Merch 2025-2026" loading="lazy">
+                <img src="images/Graphics%20Portfolio/CSA_MERCH_FINAL.webp" alt="CSA Western merch lookbook page for 2025–2026: models in the t-shirt beside the keychain, “paper-weight” glass and candy stickers" width="1000" height="1250" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics Portfolio/purplecrown_copy4.webp" alt="Purple Crown" loading="lazy">
+                <img src="images/Graphics%20Portfolio/purplecrown_copy4.webp" alt="Purple Crown poster featuring Western’s largest Asian clubs: a crown logo, half blurred grey and half purple, above club playing cards" width="1000" height="1250" loading="lazy" decoding="async">
             </div>
         </div>
 
@@ -214,7 +230,9 @@
              "# strategy" compact-list (BANXX / Fritter Shop / Starbucks) here. -->
     </main>
 
-    <script src="script.js?v=20260926"></script>
+    <footer class="site-footer"><p>thanks for scrolling. let's talk.</p><nav aria-label="Contact"><a href="mailto:jiayihong52@gmail.com">[email]</a> <a href="https://www.linkedin.com/in/jiayiihong/" target="_blank" rel="noopener noreferrer">[linkedin]</a> <a href="https://x.com/jiayiihong" target="_blank" rel="noopener noreferrer">[x]</a> <a href="https://github.com/jiayiihong25" target="_blank" rel="noopener noreferrer">[github]</a></nav></footer>
+
+    <script src="script.js?v=20261231"></script>
     <script>
         (function() {
             const initScrollEffects = () => {
@@ -226,7 +244,7 @@
                     if (e) e.preventDefault();
                     document.body.classList.add('work-unlocked');
                     if (workSection) {
-                        workSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        workSection.scrollIntoView({ block: 'start' });
                     }
                 };
 
@@ -234,11 +252,11 @@
                 if (workNav) workNav.addEventListener('click', scrollToWork);
 
                 // Check if loaded with #work hash (e.g. from back-to-work link on case studies)
-                if (window.location.hash === '#work') {
+                if (window.location.hash === '#work' && !window.isBackNavigation) {
                     document.body.classList.add('work-unlocked');
                     setTimeout(() => {
                         if (workSection) {
-                            workSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            workSection.scrollIntoView({ block: 'start' });
                         }
                     }, 100);
                 }

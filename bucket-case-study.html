@@ -3,13 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buckets — Jia Yi Hong</title>
+    <title>Buckets – Jia Yi Hong</title>
+    <meta name="description" content="A designathon finalist that matches people by how much they love a hobby, then keeps far-away friends close with weekly videos.">
+    <meta name="theme-color" content="#0a0a0f">
+    <link rel="canonical" href="https://www.jiayihong.ca/bucket-case-study.html">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Jia Yi Hong">
+    <meta property="og:title" content="Buckets – Jia Yi Hong">
+    <meta property="og:description" content="A designathon finalist that matches people by how much they love a hobby, then keeps far-away friends close with weekly videos.">
+    <meta property="og:url" content="https://www.jiayihong.ca/bucket-case-study.html">
+    <meta property="og:image" content="https://www.jiayihong.ca/images/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jia Yi Hong, product designer and growth">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261231">
 </head>
 <body>
+    <a href="#main" class="skip-link">skip to content</a>
     <header class="global-nav">
         <a href="index.html" class="nav-brand">jiayi.</a>
         <nav>
@@ -20,15 +36,15 @@
         </nav>
     </header>
 
-    <canvas id="star-canvas"></canvas>
-    <img src="images/background_gradient.svg" id="background-gradient" alt="Background Gradient">
+    <canvas id="star-canvas" aria-hidden="true"></canvas>
+    <img src="images/background_gradient.svg" id="background-gradient" alt="">
 
     <div class="case-study-wrapper">
         <div class="case-study-layout">
             <!-- Pinned Sticky TOC Sidebar -->
             <aside class="sticky-toc-container">
                 <a href="index.html#work" class="toc-back-link">← all work</a>
-                <nav class="sticky-toc">
+                <nav class="sticky-toc" aria-label="On this page">
                     <a href="#context" class="toc-link active"><span class="toc-num">01</span> context</a>
                     <a href="#problem" class="toc-link"><span class="toc-num">02</span> problem</a>
                     <a href="#process" class="toc-link"><span class="toc-num">03</span> process</a>
@@ -38,14 +54,14 @@
             </aside>
 
             <!-- Main Case Study Content -->
-            <main class="case-study-main">
+            <main id="main" class="case-study-main">
                 <header class="case-hero">
                     <h1 class="case-title">Buckets: Lowering the Barrier to Genuine Connection</h1>
-                    <p class="case-subtitle">A digital product designed to combat modern social isolation by matching users on shared context and asynchronous video catch-ups.</p>
+                    <p class="case-subtitle">An app that helps people make friends through shared hobbies, and keep the ones who moved away.</p>
                     <div class="case-meta-grid">
                         <div class="meta-col">
                             <span class="meta-label">Role</span>
-                            <span class="meta-val">Product Designer & Researcher</span>
+                            <span class="meta-val">Product Designer &amp; Researcher</span>
                         </div>
                         <div class="meta-col">
                             <span class="meta-label">Event</span>
@@ -64,34 +80,33 @@
                     <!-- Outcome-First Summary Box -->
                     <div class="hero-outcome-box">
                         <div class="outcome-tag">⚡ Key Outcome</div>
-                        <div class="outcome-statement">Placed as Designathon Finalist with a high-trust interest-matching framework and asynchronous video mailbox model that eliminated texting fatigue and reduced initial meetup friction.</div>
+                        <div class="outcome-statement">Designathon finalist. 11 interviews led to two features: matching by hobby instead of photo, and a weekly video mailbox for busy friends.</div>
                     </div>
                 </header>
 
-                <div class="cover-image-container" style="margin-bottom: 48px;">
-                    <img src="images/Case Covers/Hero Visual.png" alt="Buckets Cover" class="case-img" style="margin: 0;">
+                <div class="case-cover">
+                    <img src="images/Case%20Covers/Hero%20Visual.webp" alt="Buckets logo with a smiling bucket for the letter u and the tagline “buckets of friendship await”, beside a green bucket profile screen" class="case-img" width="1473" height="832">
                 </div>
 
                 <!-- 01 Context -->
                 <section id="context" class="case-section">
                     <div class="section-tag">01 Context</div>
-                    <h2 class="section-heading">The Loneliness Epidemic</h2>
+                    <h2 class="section-heading">60% of people report feeling lonely</h2>
                     <div class="section-body">
-                        <p>Over 60% of young adults report feeling chronic loneliness. Despite being digitally hyper-connected, social media interactions often feel gamified and transactional, failing to convey tone or build meaningful relationships.</p>
-                        <p>The designathon prompt tasked us with creating a digital product that helps users overcome social isolation without letting long-distance friendships drift apart.</p>
+                        <p>We're hyper-connected digitally, but those interactions often feel limiting and impersonal. Our challenge was a digital product that helps people build meaningful connections without sacrificing old friendships.</p>
                     </div>
                 </section>
 
                 <!-- 02 Problem -->
                 <section id="problem" class="case-section">
                     <div class="section-tag">02 Problem</div>
-                    <h2 class="section-heading">User Research & Friction Points</h2>
+                    <h2 class="section-heading">Friends drift because texting is tiring and everyone moved away</h2>
                     <div class="section-body">
-                        <p>We interviewed 11 university students and young adults (ages 18–30) to understand friendship maintenance friction:</p>
+                        <p>I interviewed 11 university students and young adults (ages 18–30) to understand why. Three things kept coming up:</p>
                         <div class="section-card">
-                            <p><strong>• Texting Fatigue:</strong> Text threads lack emotional engagement, body language, and immediate flow.</p>
-                            <p><strong>• Physical Distance:</strong> Transitioning to university pulls friendships apart geographically, making spontaneous hangouts impossible.</p>
-                            <p style="margin-bottom: 0;"><strong>• Shallow Remedies:</strong> Existing discovery apps feel gamified around vanity metrics rather than shared intent.</p>
+                            <p><strong>Texting fatigue.</strong> Texts carry little effort or tone, and replies aren't instant.</p>
+                            <p><strong>Distance.</strong> Almost everyone said moving to university had pulled their friendships apart.</p>
+                            <p><strong>Shallow remedies.</strong> Apps like Yubo or Hoop felt "gamified" and led to shallow friendships.</p>
                         </div>
                     </div>
                 </section>
@@ -99,33 +114,37 @@
                 <!-- 03 Process -->
                 <section id="process" class="case-section">
                     <div class="section-tag">03 Process</div>
-                    <h2 class="section-heading">Core Hypotheses & Explorations</h2>
+                    <h2 class="section-heading">We cut the complex version</h2>
                     <div class="section-body">
-                        <p>We framed the core challenge around shared context: <em>"How might we lower the barrier of entry to in-person connections and catch up with busy friends asynchronously?"</em></p>
-                        <p>We focused on two foundational interactions: matching on hobby intensity ("filling buckets") and low-friction video updates.</p>
+                        <blockquote class="case-pullquote">"didn't know over 400 of the people that followed me"</blockquote>
+                        <p>Someone I interviewed said that about Instagram, and it stuck. A social product doesn't need to connect you with everyone. It needs to connect you deeply with the right people.</p>
+                        <p>We first toyed with many complex features and an in-depth connection process. But connections are already hard to maintain, and a long process would only deter people more. So we settled on two simple features.</p>
                     </div>
                 </section>
 
                 <!-- 04 Solution -->
                 <section id="solution" class="case-section">
                     <div class="section-tag">04 Solution</div>
-                    <h2 class="section-heading">Product Features & Interaction Design</h2>
+                    <h2 class="section-heading">Match on hobbies, catch up on your own time</h2>
                     <div class="section-body">
                         <div class="section-card">
-                            <h3 style="color: white; margin-bottom: 8px;">1. Interest Matching ("Fill Your Bucket")</h3>
-                            <p>Instead of matching on photos, users calibrate "buckets" for hobbies (e.g. 45% photography, 80% bouldering) to connect based on activity depth.</p>
-                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px;">
-                                <img src="case%20studies/BUCKETS/Filter%20Page.svg" alt="Filter Page" class="case-img" style="margin: 0;">
-                                <img src="case%20studies/BUCKETS/Connect%20Page.svg" alt="Connect Page" class="case-img" style="margin: 0;">
+                            <h3 class="card-heading">1. Interest matching: fill your bucket</h3>
+                            <p>You fill a bucket for each hobby by how much you enjoy it, like 45% for photography. Then you find people nearby by hobby, not by name or photo.</p>
+                            <div class="case-img-grid">
+                                <img src="case%20studies/BUCKETS/Filter%20Page.webp" alt="Buckets browse screen with filters for interests, hobbies and personality. Each person is a cartoon bucket labelled with what you can fill up on, like ultimate frisbee, new tech or sarcasm." class="case-img" width="860" height="1864" loading="lazy" decoding="async">
+                                <img src="case%20studies/BUCKETS/Connect%20Page.webp" alt="Buckets profile for jiayi: a green bucket with glasses, interests filled to 73%, hobbies to 56% and personalities to 48%, with back and accept buttons." class="case-img" width="860" height="1864" loading="lazy" decoding="async">
                             </div>
                         </div>
-
                         <div class="section-card">
-                            <h3 style="color: white; margin-bottom: 8px;">2. Asynchronous Video Mailbox</h3>
-                            <p>Users film 1–3 minute asynchronous video journals for close friends, removing real-time scheduling pressure while restoring body language.</p>
-                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px;">
-                                <img src="case%20studies/BUCKETS/Chat%20Page.svg" alt="Chat Page" class="case-img" style="margin: 0;">
-                                <img src="case%20studies/BUCKETS/Pending%20Page.png" alt="Pending Page" class="case-img" style="margin: 0;">
+                            <h3 class="card-heading">2. Video mailbox: catch up without scheduling</h3>
+                            <p>Film a 1–5 minute update each week and it's delivered to your friends. Nobody has to be free at the same time, and you get back the tone and body language that texts lose.</p>
+                        </div>
+                        <div class="section-card">
+                            <h3 class="card-heading">3. What comes next: getting to the hangout</h3>
+                            <p>Our roadmap added identity verification, calendar syncing to find shared free time, and local venues based on common interests.</p>
+                            <div class="case-img-grid">
+                                <img src="case%20studies/BUCKETS/Pending%20Page.webp" alt="Buckets pending tab listing friend requests from jiayi, sharon and ahmed, each with the request date and number of mutual friends." class="case-img" width="430" height="932" loading="lazy" decoding="async">
+                                <img src="case%20studies/BUCKETS/Chat%20Page.webp" alt="Buckets group chat with anson, timothy and andy, with Suggest Times and Find Venues buttons above the message box." class="case-img" width="860" height="1864" loading="lazy" decoding="async">
                             </div>
                         </div>
                     </div>
@@ -134,27 +153,38 @@
                 <!-- 05 Outcome -->
                 <section id="outcome" class="case-section">
                     <div class="section-tag">05 Outcome</div>
-                    <h2 class="section-heading">Learnings: Depth Over Breadth</h2>
+                    <h2 class="section-heading">We designed the first message and forgot the first meetup</h2>
                     <div class="section-body">
-                        <p>A key realization from this sprint: social products don't need to connect users to everyone—they must connect users deeply with the right people. By prioritizing async video and shared hobby context, Buckets created a high-trust paradigm for digital connection.</p>
+                        <p>Looking back, we focused on the first interaction rather than the first meetup, which is still a high-friction moment for someone with social anxiety. The miss started in the interviews: our questions leaned digital, so the answers did too, and we built a digital fix.</p>
+                        <p>If I were to redo it, I'd ask for stories of first hangouts with close friends, and what was going through their mind.</p>
                     </div>
                 </section>
 
                 <!-- Previous / Next Study Pagination -->
-                <nav class="study-pagination">
+                <nav class="study-pagination" aria-label="More case studies">
                     <a href="strava-case-study.html" class="pagination-btn">
                         <span class="pagination-label">← Previous Case Study</span>
                         <span class="pagination-title">Strava</span>
                     </a>
-                    <a href="banxx-case-study.html" class="pagination-btn" style="text-align: right;">
+                    <a href="plover-case-study.html" class="pagination-btn is-next">
                         <span class="pagination-label">Next Case Study →</span>
-                        <span class="pagination-title">BANXX</span>
+                        <span class="pagination-title">Plover</span>
                     </a>
                 </nav>
             </main>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <footer class="site-footer">
+        <p>thanks for scrolling. let's talk.</p>
+        <nav aria-label="Contact">
+            <a href="mailto:jiayihong52@gmail.com">[email]</a>
+            <a href="https://www.linkedin.com/in/jiayiihong/" target="_blank" rel="noopener noreferrer">[linkedin]</a>
+            <a href="https://x.com/jiayiihong" target="_blank" rel="noopener noreferrer">[x]</a>
+            <a href="https://github.com/jiayiihong25" target="_blank" rel="noopener noreferrer">[github]</a>
+        </nav>
+    </footer>
+
+    <script src="script.js?v=20261231"></script>
 </body>
 </html>
