@@ -46,14 +46,6 @@
         href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,600&family=Manrope:wght@500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="styles.css?v=20261231">
-    <style>
-        .compact-row.is-locked { cursor: default; border-style: dashed; border-color: rgba(255, 255, 255, 0.16); }
-        .compact-row.is-locked:hover { background: rgba(255, 255, 255, 0.025); }
-        .compact-row.is-locked:hover::after { opacity: 0; }
-        .compact-row.is-locked:hover .compact-num { color: rgba(255, 255, 255, 0.6); }
-        .compact-row .badge-wip { margin-left: 0; }
-        @media (max-width: 900px) { .compact-row .badge-wip { grid-column: 2 / -1; justify-self: start; } }
-    </style>
 </head>
 
 <body>
@@ -130,6 +122,24 @@
                 </div>
             </a>
 
+            <div class="featured-card is-locked">
+                <div class="featured-card-img-wrapper">
+                    <video loop muted playsinline preload="none" aria-hidden="true" poster="images/posters/content-pipeline-loop.webp">
+                        <source src="Content%20Pipeline%20Loop.mp4" type="video/mp4">
+                    </video>
+                    <span class="locked-label">case study coming soon</span>
+                </div>
+                <div class="featured-card-content">
+                    <div class="card-num-meta">
+                        <span class="card-num">03</span>
+                        <span class="card-meta">AI Product · 2025–2026</span>
+                        <span class="badge-wip">In progress</span>
+                    </div>
+                    <h3 class="card-title">Blaze</h3>
+                    <p class="card-desc">An AI tool for understanding context and getting through work faster.</p>
+                </div>
+            </div>
+
             <a href="wundr-case-study.html" class="featured-card">
                 <div class="featured-card-img-wrapper">
                     <video loop muted playsinline preload="none" aria-hidden="true" poster="images/posters/wundr-hero-loop.webp">
@@ -138,7 +148,7 @@
                 </div>
                 <div class="featured-card-content">
                     <div class="card-num-meta">
-                        <span class="card-num">03</span>
+                        <span class="card-num">04</span>
                         <span class="card-meta">0→1 Concept · UofTHacks 13</span>
                     </div>
                     <h3 class="card-title">Wundr</h3>
@@ -155,7 +165,7 @@
                 </div>
                 <div class="featured-card-content">
                     <div class="card-num-meta">
-                        <span class="card-num">04</span>
+                        <span class="card-num">05</span>
                         <span class="card-meta">Self-directed · 3 weeks · 2025–2026</span>
                     </div>
                     <h3 class="card-title">Strava</h3>
@@ -165,10 +175,10 @@
             </a>
         </div>
 
-        <!-- Tier 2: Buckets, and Blaze (locked, no case study yet) -->
+        <!-- Tier 2: Buckets -->
         <div class="compact-list" style="margin-bottom: 36px;">
             <a href="bucket-case-study.html" class="compact-row">
-                <span class="compact-num">05</span>
+                <span class="compact-num">06</span>
                 <div class="compact-main">
                     <h3>Buckets</h3>
                     <div class="compact-meta">Research &amp; Design · 2024</div>
@@ -179,18 +189,6 @@
                 </div>
                 <span class="compact-arrow">→</span>
             </a>
-            <div class="compact-row is-locked">
-                <span class="compact-num">06</span>
-                <div class="compact-main">
-                    <h3>Blaze</h3>
-                    <div class="compact-meta">AI Product · 2025–2026</div>
-                </div>
-                <div class="compact-details">
-                    <span class="compact-desc">An AI tool for understanding context and getting through work faster.</span>
-                    <span class="compact-outcome">Case study coming soon</span>
-                </div>
-                <span class="badge-wip">In progress</span>
-            </div>
         </div>
         <!-- Tier 3: Graphic Design (3-column masonry gallery) -->
         <h2 class="work-section-header"># graphic design</h2>
