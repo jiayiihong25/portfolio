@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Jia Yi Hong – product designer &amp; growth</title>
     <meta name="description" content="Jia Yi Hong designs and builds consumer products: Plover (a focus buddy for Chrome), Tern (job applications without the forms), Wundr, Buckets and a Strava concept.">
     <meta name="theme-color" content="#0a0a0f">
@@ -26,9 +26,9 @@
         // Runs in the head because browsers restore scroll very early.
         (function () {
             const [entry] = performance.getEntriesByType('navigation');
-            window.isBackNavigation = !!entry && entry.type === 'back_forward';
-            history.scrollRestoration = window.isBackNavigation ? 'auto' : 'manual';
-            if (window.isBackNavigation || window.location.hash) return;
+            const isBackNavigation = entry?.type === 'back_forward';
+            history.scrollRestoration = isBackNavigation ? 'auto' : 'manual';
+            if (isBackNavigation || window.location.hash) return;
 
             // Some browsers restore scroll after layout anyway, so reassert the
             // top after load, unless the visitor has already started moving.
@@ -40,12 +40,10 @@
             window.addEventListener('load', toTop);
         })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,600&family=Manrope:wght@500;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261231">
+    <link rel="stylesheet" href="styles.css?v=20270101">
+    <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/eb-garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 
 <body>
@@ -64,10 +62,10 @@
         <canvas id="star-canvas" aria-hidden="true"></canvas>
         <img src="images/background_gradient.svg" id="background-gradient" alt="">
         <picture>
-            <source media="(max-width: 768px)" srcset="images/Mountain1.webp">
+            <source media="(max-width: 768px), (max-width: 900px) and (orientation: portrait)" srcset="images/Mountain1.webp">
             <source media="(min-width: 769px) and (max-width: 1366px) and (orientation: landscape)"
                 srcset="images/Mountain2.webp">
-            <img src="images/mountain.webp" id="mountain" alt="">
+            <img src="images/mountain.webp" id="mountain" alt="" fetchpriority="high">
         </picture>
     </div>
 
@@ -210,49 +208,49 @@
         <p class="work-section-intro">event posters, vlog covers and merch for Western's CSA, plus a set of university announcement posts.</p>
         <div class="graphic-masonry">
             <div class="graphic-masonry-item">
-                <img src="images/Graphics%20Portfolio/csa%20vlogs%20-%20summer%202025.webp" alt="“csa vlogs” cover: cut-out photos of Selina and Gloria over a night skyline and a small-town street, with red and blue stars" width="1000" height="1778" loading="lazy" decoding="async">
+                <img src="images/Graphics%20Portfolio/csa%20vlogs%20-%20summer%202025.webp" srcset="images/Graphics%20Portfolio/600/csa%20vlogs%20-%20summer%202025.webp 600w, images/Graphics%20Portfolio/csa%20vlogs%20-%20summer%202025.webp 1000w" sizes="(max-width: 900px) 46vw, 384px" alt="“csa vlogs” cover: cut-out photos of Selina and Gloria over a night skyline and a small-town street, with red and blue stars" width="1000" height="1778" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics%20Portfolio/bar%20night.webp" alt="Poster for the Western Voice launch party, Bar Night at Lost Love: a purple microphone over neon signs, $10 wristbands, Saturday, Jan 25th" width="1000" height="1000" loading="lazy" decoding="async">
+                <img src="images/Graphics%20Portfolio/bar%20night.webp" srcset="images/Graphics%20Portfolio/600/bar%20night.webp 600w, images/Graphics%20Portfolio/bar%20night.webp 1000w" sizes="(max-width: 900px) 46vw, 384px" alt="Poster for the Western Voice launch party, Bar Night at Lost Love: a purple microphone over neon signs, $10 wristbands, Saturday, Jan 25th" width="1000" height="1000" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics%20Portfolio/Western%20Voice%20-%20Fall%202024.webp" alt="Western Voice auditions poster: a vintage microphone bursting through ink-wash paper, with brush lettering and booth dates for Nov 4 to 8" width="1000" height="1000" loading="lazy" decoding="async">
+                <img src="images/Graphics%20Portfolio/Western%20Voice%20-%20Fall%202024.webp" srcset="images/Graphics%20Portfolio/600/Western%20Voice%20-%20Fall%202024.webp 600w, images/Graphics%20Portfolio/Western%20Voice%20-%20Fall%202024.webp 1000w" sizes="(max-width: 900px) 46vw, 384px" alt="Western Voice auditions poster: a vintage microphone bursting through ink-wash paper, with brush lettering and booth dates for Nov 4 to 8" width="1000" height="1000" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics%20Portfolio/wv%20ap.webp" alt="Lost Love Bar Night poster for the Western Voice after party: pink type and circles over a neon-lit bar photo, dated 02.08.2025" width="1000" height="1000" loading="lazy" decoding="async">
+                <img src="images/Graphics%20Portfolio/wv%20ap.webp" srcset="images/Graphics%20Portfolio/600/wv%20ap.webp 600w, images/Graphics%20Portfolio/wv%20ap.webp 1000w" sizes="(max-width: 900px) 46vw, 384px" alt="Lost Love Bar Night poster for the Western Voice after party: pink type and circles over a neon-lit bar photo, dated 02.08.2025" width="1000" height="1000" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics%20Portfolio/bobaboardgames.webp" alt="Boba &amp; Boardgames poster in grainy black and white: a cup of bubble tea, a stack of board games and playing cards, for Friday, March 21" width="1000" height="1000" loading="lazy" decoding="async">
+                <img src="images/Graphics%20Portfolio/bobaboardgames.webp" srcset="images/Graphics%20Portfolio/600/bobaboardgames.webp 600w, images/Graphics%20Portfolio/bobaboardgames.webp 1000w" sizes="(max-width: 900px) 46vw, 384px" alt="Boba &amp; Boardgames poster in grainy black and white: a cup of bubble tea, a stack of board games and playing cards, for Friday, March 21" width="1000" height="1000" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics%20Portfolio/csa%20vlogs.webp" alt="“csa vlogs” cover: cut-out photos of Kevin and Clara over the Toronto skyline and a lit-up bridge at night, with red and blue stars" width="1000" height="1778" loading="lazy" decoding="async">
+                <img src="images/Graphics%20Portfolio/csa%20vlogs.webp" srcset="images/Graphics%20Portfolio/600/csa%20vlogs.webp 600w, images/Graphics%20Portfolio/csa%20vlogs.webp 1000w" sizes="(max-width: 900px) 46vw, 384px" alt="“csa vlogs” cover: cut-out photos of Kevin and Clara over the Toronto skyline and a lit-up bridge at night, with red and blue stars" width="1000" height="1778" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics%20Portfolio/IMG_6596.webp" alt="Collage announcing Liyu for Computer Science at McMaster University: ransom-note name, cut-out portrait, campus photo and mascot on crumpled paper" width="1000" height="1000" loading="lazy" decoding="async">
+                <img src="images/Graphics%20Portfolio/IMG_6596.webp" srcset="images/Graphics%20Portfolio/600/IMG_6596.webp 600w, images/Graphics%20Portfolio/IMG_6596.webp 1000w" sizes="(max-width: 900px) 46vw, 384px" alt="Collage announcing Liyu for Computer Science at McMaster University: ransom-note name, cut-out portrait, campus photo and mascot on crumpled paper" width="1000" height="1000" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics%20Portfolio/IMG_6616%20(1).webp" alt="Collage announcing Ashley for Business and D1 Fencing at the University of Notre Dame: ransom-note name, cut-out portrait, fencers and fried chicken" width="1000" height="1000" loading="lazy" decoding="async">
+                <img src="images/Graphics%20Portfolio/IMG_6616%20(1).webp" srcset="images/Graphics%20Portfolio/600/IMG_6616%20(1).webp 600w, images/Graphics%20Portfolio/IMG_6616%20(1).webp 1000w" sizes="(max-width: 900px) 46vw, 384px" alt="Collage announcing Ashley for Business and D1 Fencing at the University of Notre Dame: ransom-note name, cut-out portrait, fencers and fried chicken" width="1000" height="1000" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics%20Portfolio/IMG_6635%20(1).webp" alt="Collage announcing Hunter for Civil Engineering at the University of Waterloo: ransom-note name, cut-out portrait, frisbee and lion mascot" width="1000" height="1000" loading="lazy" decoding="async">
+                <img src="images/Graphics%20Portfolio/IMG_6635%20(1).webp" srcset="images/Graphics%20Portfolio/600/IMG_6635%20(1).webp 600w, images/Graphics%20Portfolio/IMG_6635%20(1).webp 1000w" sizes="(max-width: 900px) 46vw, 384px" alt="Collage announcing Hunter for Civil Engineering at the University of Waterloo: ransom-note name, cut-out portrait, frisbee and lion mascot" width="1000" height="1000" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics%20Portfolio/IMG_6755%20(1).webp" alt="Collage announcing Sherlyn for Life Science at the University of Toronto: ransom-note name, cut-out portrait with a drink, violin and dumbbells" width="1000" height="1000" loading="lazy" decoding="async">
+                <img src="images/Graphics%20Portfolio/IMG_6755%20(1).webp" srcset="images/Graphics%20Portfolio/600/IMG_6755%20(1).webp 600w, images/Graphics%20Portfolio/IMG_6755%20(1).webp 1000w" sizes="(max-width: 900px) 46vw, 384px" alt="Collage announcing Sherlyn for Life Science at the University of Toronto: ransom-note name, cut-out portrait with a drink, violin and dumbbells" width="1000" height="1000" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics%20Portfolio/IMG_7823%20(1).webp" alt="Collage announcing Chloe for Biochemistry at the University of Waterloo: ransom-note name, cut-out mirror selfie, pasta, camera and lion mascot" width="1000" height="1000" loading="lazy" decoding="async">
+                <img src="images/Graphics%20Portfolio/IMG_7823%20(1).webp" srcset="images/Graphics%20Portfolio/600/IMG_7823%20(1).webp 600w, images/Graphics%20Portfolio/IMG_7823%20(1).webp 1000w" sizes="(max-width: 900px) 46vw, 384px" alt="Collage announcing Chloe for Biochemistry at the University of Waterloo: ransom-note name, cut-out mirror selfie, pasta, camera and lion mascot" width="1000" height="1000" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics%20Portfolio/IMG_7935%20(1).webp" alt="Collage announcing Jaydon for Planning at the University of Waterloo: ransom-note name, cut-out portrait in birthday glasses, bike and lion mascot" width="1000" height="1000" loading="lazy" decoding="async">
+                <img src="images/Graphics%20Portfolio/IMG_7935%20(1).webp" srcset="images/Graphics%20Portfolio/600/IMG_7935%20(1).webp 600w, images/Graphics%20Portfolio/IMG_7935%20(1).webp 1000w" sizes="(max-width: 900px) 46vw, 384px" alt="Collage announcing Jaydon for Planning at the University of Waterloo: ransom-note name, cut-out portrait in birthday glasses, bike and lion mascot" width="1000" height="1000" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics%20Portfolio/FINANCE_1.webp" alt="CSA finance team graphic: three people giving thumbs up under tall magenta “Finance” type, with dragon fruit and a $100 bill" width="1000" height="1249" loading="lazy" decoding="async">
+                <img src="images/Graphics%20Portfolio/FINANCE_1.webp" srcset="images/Graphics%20Portfolio/600/FINANCE_1.webp 600w, images/Graphics%20Portfolio/FINANCE_1.webp 1000w" sizes="(max-width: 900px) 46vw, 384px" alt="CSA finance team graphic: three people giving thumbs up under tall magenta “Finance” type, with dragon fruit and a $100 bill" width="1000" height="1249" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics%20Portfolio/CSA_MERCH_FINAL.webp" alt="CSA Western merch lookbook page for 2025–2026: models in the t-shirt beside the keychain, “paper-weight” glass and candy stickers" width="1000" height="1250" loading="lazy" decoding="async">
+                <img src="images/Graphics%20Portfolio/CSA_MERCH_FINAL.webp" srcset="images/Graphics%20Portfolio/600/CSA_MERCH_FINAL.webp 600w, images/Graphics%20Portfolio/CSA_MERCH_FINAL.webp 1000w" sizes="(max-width: 900px) 46vw, 384px" alt="CSA Western merch lookbook page for 2025–2026: models in the t-shirt beside the keychain, “paper-weight” glass and candy stickers" width="1000" height="1250" loading="lazy" decoding="async">
             </div>
             <div class="graphic-masonry-item">
-                <img src="images/Graphics%20Portfolio/purplecrown_copy4.webp" alt="Purple Crown poster featuring Western’s largest Asian clubs: a crown logo, half blurred grey and half purple, above club playing cards" width="1000" height="1250" loading="lazy" decoding="async">
+                <img src="images/Graphics%20Portfolio/purplecrown_copy4.webp" srcset="images/Graphics%20Portfolio/600/purplecrown_copy4.webp 600w, images/Graphics%20Portfolio/purplecrown_copy4.webp 1000w" sizes="(max-width: 900px) 46vw, 384px" alt="Purple Crown poster featuring Western’s largest Asian clubs: a crown logo, half blurred grey and half purple, above club playing cards" width="1000" height="1250" loading="lazy" decoding="async">
             </div>
         </div>
 
@@ -262,63 +260,7 @@
 
     <footer class="site-footer"><p>thanks for scrolling. let's talk.</p><nav aria-label="Contact"><a href="mailto:jiayihong52@gmail.com">[email]</a> <a href="https://www.linkedin.com/in/jiayiihong/" target="_blank" rel="noopener noreferrer">[linkedin]</a> <a href="https://x.com/jiayiihong" target="_blank" rel="noopener noreferrer">[x]</a> <a href="https://github.com/jiayiihong25" target="_blank" rel="noopener noreferrer">[github]</a></nav></footer>
 
-    <script src="script.js?v=20261231"></script>
-    <script>
-        (function() {
-            const initScrollEffects = () => {
-                const unlockBtn = document.getElementById('unlock-work-btn');
-                const workNav = document.querySelector('.nav-link[href="#work"]');
-                const workSection = document.getElementById('work');
-
-                const scrollToWork = (e) => {
-                    if (e) e.preventDefault();
-                    document.body.classList.add('work-unlocked');
-                    if (workSection) {
-                        workSection.scrollIntoView({ block: 'start' });
-                    }
-                };
-
-                if (unlockBtn) unlockBtn.addEventListener('click', scrollToWork);
-                if (workNav) workNav.addEventListener('click', scrollToWork);
-
-                // Check if loaded with #work hash (e.g. from back-to-work link on case studies)
-                if (window.location.hash === '#work' && !window.isBackNavigation) {
-                    document.body.classList.add('work-unlocked');
-                    setTimeout(() => {
-                        if (workSection) {
-                            workSection.scrollIntoView({ block: 'start' });
-                        }
-                    }, 100);
-                }
-
-                window.addEventListener('hashchange', () => {
-                    if (window.location.hash === '#work') {
-                        scrollToWork();
-                    }
-                });
-
-                // Smooth natural continuous bidirectional scroll listener
-                const updateScrollEffects = () => {
-                    const scrollY = window.scrollY || window.pageYOffset || 0;
-                    if (scrollY > 40) {
-                        document.body.classList.add('work-unlocked');
-                    } else {
-                        document.body.classList.remove('work-unlocked');
-                    }
-                };
-
-                window.addEventListener('scroll', updateScrollEffects, { passive: true });
-                window.addEventListener('resize', updateScrollEffects, { passive: true });
-                updateScrollEffects();
-            };
-
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', initScrollEffects);
-            } else {
-                initScrollEffects();
-            }
-        })();
-    </script>
+    <script src="script.js?v=20270101"></script>
 </body>
 
 </html>
