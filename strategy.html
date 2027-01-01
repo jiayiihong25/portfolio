@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Strategy – Jia Yi Hong</title>
     <meta name="description" content="Three case competition strategies: BANXX (2nd place), The Fritter Shop (1st of 400+) and Starbucks (2nd place).">
     <meta name="theme-color" content="#0a0a0f">
@@ -20,17 +20,17 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Jia Yi Hong, product designer and growth">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261231">
+    <link rel="stylesheet" href="styles.css?v=20270101">
+    <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/eb-garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
     <style>
         .strategy-container {
             position: relative;
             z-index: 10;
             max-width: 800px;
             margin: 0 auto;
-            padding: 120px 5vw 100px;
+            padding: 120px var(--gutter) 100px;
         }
 
         .strategy-header {
@@ -39,26 +39,22 @@
         }
 
         .strategy-title {
-            font-family: "Manrope", sans-serif;
-            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 10px;
+            font-size: var(--fs-text);
             font-weight: 500;
             font-style: italic;
-            color: rgba(203, 209, 220, 0.75);
-            margin: 0 0 12px;
-            display: inline-block;
-            backdrop-filter: blur(2px);
+            color: var(--text-muted);
             text-shadow: 0 0 2px #CBD1DC;
-            padding: 10px;
-            border-radius: 8px;
         }
 
         .strategy-subtitle {
-            font-family: "Manrope", sans-serif;
-            font-size: 14px;
-            color: rgba(203, 209, 220, 0.75);
             max-width: 480px;
             margin: 0 auto;
+            font-size: var(--fs-text);
             line-height: 1.5;
+            color: var(--text-muted);
         }
 
         .strategy-cases {
@@ -69,20 +65,18 @@
 
         .strategy-case-card {
             position: relative;
-            background: rgba(255, 255, 255, 0.025);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            padding: 28px 32px;
-            text-decoration: none;
-            color: inherit;
             display: flex;
             align-items: flex-start;
             gap: 24px;
-            transition: background 0.35s ease, border-color 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            backdrop-filter: blur(8px);
-            overflow: hidden;
+            padding: 28px 32px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            backdrop-filter: var(--glass);
+            transition: background 0.35s ease, border-color 0.35s ease, transform 0.35s var(--ease-out);
         }
 
+        /* Dims the card on hover */
         .strategy-case-card::after {
             content: "";
             position: absolute;
@@ -92,31 +86,14 @@
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.35s ease;
-            z-index: 2;
-        }
-
-        .strategy-case-card:hover::after {
-            opacity: 1;
-        }
-
-        .strategy-case-card:hover {
-            background: rgba(0, 0, 0, 0.25);
-            border-color: rgba(255, 255, 255, 0.18);
-            transform: translateY(-2px);
         }
 
         .strategy-case-num {
-            font-family: "Manrope", sans-serif;
-            font-size: 14px;
-            font-weight: 700;
-            color: rgba(255, 255, 255, 0.55);
             min-width: 28px;
             padding-top: 4px;
-            transition: color 0.3s ease;
-        }
-
-        .strategy-case-card:hover .strategy-case-num {
-            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-faint);
         }
 
         .strategy-case-body {
@@ -124,39 +101,43 @@
         }
 
         .strategy-case-name {
-            font-family: "EB Garamond", serif;
+            margin-bottom: 6px;
+            font-family: var(--serif);
             font-size: 24px;
             font-weight: 600;
-            color: #ffffff;
-            margin: 0 0 6px;
             line-height: 1.2;
+            color: white;
         }
 
         .strategy-case-meta {
-            font-family: "Manrope", sans-serif;
-            font-size: 11px;
-            font-weight: 500;
-            color: rgba(203, 209, 220, 0.7);
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
             margin-bottom: 10px;
+            font-size: var(--fs-label);
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--text-muted);
         }
 
         .strategy-case-desc {
-            font-family: "Manrope", sans-serif;
-            font-size: 14px;
-            color: rgba(203, 209, 220, 0.8);
-            line-height: 1.55;
             margin-bottom: 12px;
+            font-size: var(--fs-text);
+            line-height: 1.55;
+            color: var(--text);
         }
 
         .strategy-case-outcome {
-            font-family: "Manrope", sans-serif;
-            font-size: 13px;
+            padding-top: 10px;
+            border-top: 1px solid var(--line);
+            font-size: var(--fs-small);
             font-style: italic;
             color: #94a3b8;
-            padding-top: 10px;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .strategy-case-arrow {
+            padding-top: 6px;
+            font-size: 20px;
+            color: var(--text-faint);
+            transition: transform 0.3s ease;
         }
 
         .strategy-back {
@@ -164,32 +145,44 @@
             text-align: center;
         }
 
-        .strategy-case-arrow {
-            font-family: "Manrope", sans-serif;
-            font-size: 20px;
-            color: rgba(255, 255, 255, 0.55);
-            padding-top: 6px;
-            transition: color 0.3s ease, transform 0.3s ease;
+        @media (hover: hover) {
+            .strategy-case-card:hover {
+                background: rgba(0, 0, 0, 0.25);
+                border-color: var(--line-strong);
+                transform: translateY(-2px);
+            }
+
+            .strategy-case-card:hover::after {
+                opacity: 1;
+            }
+
+            .strategy-case-card:hover .strategy-case-arrow {
+                transform: translateX(4px);
+            }
         }
 
-        .strategy-case-card:hover .strategy-case-arrow {
-            color: rgba(255, 255, 255, 0.7);
-            transform: translateX(4px);
+        @media (hover: none) {
+            .strategy-case-card:active {
+                transform: scale(0.98);
+            }
+        }
+
+        @media (max-width: 900px), (max-height: 500px) {
+            .strategy-container {
+                padding-top: calc(var(--nav-h) + 24px);
+                padding-bottom: 48px;
+            }
+
+            .strategy-header {
+                margin-bottom: 32px;
+            }
         }
 
         @media (max-width: 600px) {
-            .strategy-container {
-                padding: 90px 5vw 80px;
-            }
-
             .strategy-case-card {
                 flex-direction: column;
                 gap: 8px;
-                padding: 20px 22px;
-            }
-
-            .strategy-case-name {
-                font-size: 20px;
+                padding: var(--card-pad);
             }
 
             .strategy-case-arrow {
@@ -265,6 +258,6 @@
         <nav aria-label="Contact"><a href="mailto:jiayihong52@gmail.com">[email]</a> <a href="https://www.linkedin.com/in/jiayiihong/" target="_blank" rel="noopener noreferrer">[linkedin]</a> <a href="https://x.com/jiayiihong" target="_blank" rel="noopener noreferrer">[x]</a> <a href="https://github.com/jiayiihong25" target="_blank" rel="noopener noreferrer">[github]</a></nav>
     </footer>
 
-    <script src="script.js?v=20261231"></script>
+    <script src="script.js?v=20270101"></script>
 </body>
 </html>
