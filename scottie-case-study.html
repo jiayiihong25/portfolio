@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scottie – Jia Yi Hong</title>
+    <meta name="description" content="A personal assistant I built for myself. It gathers my schedule, reading and to-dos into one page, and a broken source can’t take the page down.">
+    <meta name="theme-color" content="#0a0a0f">
+    <link rel="canonical" href="https://www.jiayihong.ca/scottie-case-study.html">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Jia Yi Hong">
+    <meta property="og:title" content="Scottie – Jia Yi Hong">
+    <meta property="og:description" content="A personal assistant I built for myself. It gathers my schedule, reading and to-dos into one page, and a broken source can’t take the page down.">
+    <meta property="og:url" content="https://www.jiayihong.ca/scottie-case-study.html">
+    <meta property="og:image" content="https://www.jiayihong.ca/images/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jia Yi Hong, product designer and growth">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=20261231">
+</head>
+<body>
+    <a href="#main" class="skip-link">skip to content</a>
+    <header class="global-nav">
+        <a href="index.html" class="nav-brand">jiayi.</a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html#work" class="nav-link">work</a></li>
+                <li><a href="about.html" class="nav-link">about</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <canvas id="star-canvas" aria-hidden="true"></canvas>
+    <img src="images/background_gradient.svg" id="background-gradient" alt="">
+
+    <div class="case-study-wrapper">
+        <div class="case-study-layout">
+            <!-- Pinned Sticky TOC Sidebar -->
+            <aside class="sticky-toc-container">
+                <a href="index.html#work" class="toc-back-link">← all work</a>
+                <nav class="sticky-toc" aria-label="On this page">
+                    <a href="#context" class="toc-link active"><span class="toc-num">01</span> context</a>
+                    <a href="#problem" class="toc-link"><span class="toc-num">02</span> problem</a>
+                    <a href="#process" class="toc-link"><span class="toc-num">03</span> process</a>
+                    <a href="#solution" class="toc-link"><span class="toc-num">04</span> solution</a>
+                    <a href="#outcome" class="toc-link"><span class="toc-num">05</span> outcome</a>
+                </nav>
+            </aside>
+
+            <!-- Main Case Study Content -->
+            <main id="main" class="case-study-main">
+                <header class="case-hero">
+                    <h1 class="case-title">Scottie: A Morning Page That Doesn’t Wait on AI</h1>
+                    <p class="case-subtitle">A personal assistant I built for one person: me. It gathers the day’s schedule, reading, exams and to-dos into a single page.</p>
+                    <div class="case-meta-grid">
+                        <div class="meta-col">
+                            <span class="meta-label">Role</span>
+                            <span class="meta-val">Design &amp; Build</span>
+                        </div>
+                        <div class="meta-col">
+                            <span class="meta-label">Team</span>
+                            <span class="meta-val">Solo, for myself</span>
+                        </div>
+                        <div class="meta-col">
+                            <span class="meta-label">Timeline</span>
+                            <span class="meta-val">Sep – Oct 2026</span>
+                        </div>
+                        <div class="meta-col">
+                            <span class="meta-label">My focus</span>
+                            <span class="meta-val">Scope, page design, failure states</span>
+                        </div>
+                    </div>
+
+                    <!-- Outcome-First Summary Box -->
+                    <div class="hero-outcome-box">
+                        <div class="outcome-tag">⚡ Key Outcome</div>
+                        <div class="outcome-statement">I planned a team of AI agents and ended up with a page built by plain rules. If a source fails, yesterday’s section stays up, clearly dated. The page calls AI only when I ask it a question.</div>
+                    </div>
+                </header>
+
+                <figure class="case-cover">
+                    <img src="images/scottie/page.webp" alt="Scottie’s morning page for a made-up Wednesday. A large date, a one-line summary of the day, a board counting 6, 13 and 21 days to three exams, and a timeline from 6 AM to midnight with the current time marked." class="case-img" width="1920" height="1200">
+                    <figcaption class="case-caption">The real page, filled with made-up data. Every course, event and date in these screenshots is invented. “Fixture data” is the page’s own label for test data.</figcaption>
+                </figure>
+
+                <!-- 01 Context -->
+                <section id="context" class="case-section">
+                    <div class="section-tag">01 Context</div>
+                    <h2 class="section-heading">One page for what today needs</h2>
+                    <div class="section-body">
+                        <p>What’s on today? What should I read? Which exam is closest? My answers were spread across a calendar, a folder of slides and readings, and a few lists.</p>
+                        <p>Scottie reads the course material and works out what’s next. Daybook, the page it feeds, puts that beside the rest of my day. I designed and built both alone, with Claude as my coding tool. It’s private, so there’s no link here.</p>
+                    </div>
+                </section>
+
+                <!-- 02 Problem -->
+                <section id="problem" class="case-section">
+                    <div class="section-tag">02 Problem</div>
+                    <h2 class="section-heading">Nobody is awake to fix it</h2>
+                    <div class="section-body">
+                        <p>The page is set to build at 6 AM, from sources I don’t control. Any of them can fail on any morning.</p>
+                        <div class="section-card">
+                            <p><strong>Stop on every error</strong> and one bad source costs me the whole page.</p>
+                            <p><strong>Hide the error</strong> and I might study from an old list without knowing it.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 03 Process -->
+                <section id="process" class="case-section">
+                    <div class="section-tag">03 Process</div>
+                    <h2 class="section-heading">I built the clever version first, then switched half of it off</h2>
+                    <div class="section-body">
+                        <h3 class="card-heading">The plan: a three-hour study block, written overnight</h3>
+                        <p>My first design had AI agents turning course material into questions and flashcards before I woke up. But each piece of reading came back for up to four reviews, and every pass asked the AI to write its question again. That burned through the free daily limits. I saved the answers, grouped the requests and capped them per day.</p>
+                        <h3 class="card-heading">The change: the page comes first</h3>
+                        <p>Then two scheduled runs in late September stopped before they had opened a single file. The cause was a broken library, nothing to do with AI.</p>
+                        <p>At the end of the month I flipped the order. Scottie now only picks the reading, with no AI involved, and the page goes out whether or not that step works. The questions and flashcards are off for now.</p>
+                    </div>
+                </section>
+
+                <!-- 04 Solution -->
+                <section id="solution" class="case-section">
+                    <div class="section-tag">04 Solution</div>
+                    <h2 class="section-heading">Simple rules, honest labels</h2>
+                    <div class="section-body">
+                        <div class="section-card">
+                            <h3 class="card-heading">1. Keep up with lectures, not just the exam</h3>
+                            <p>At first, Scottie spread new reading evenly until the exam. That left early days light and smeared one lecture across months. Now new material comes up within seven days, then returns for review after 1, 3, 7 and 14 days.</p>
+                            <p>A separate panel follows each syllabus. If I’m behind, it says by how much.</p>
+                            <figure class="case-figure">
+                                <img src="images/scottie/this-week.webp" alt="“This week” panel. Intro to Astronomy is tagged “Behind 1”, with one item to catch up on. World Mythology is tagged “On pace”, with one of its two items ticked." class="case-img" width="1392" height="858" loading="lazy" decoding="async">
+                                <figcaption class="case-caption">This week, with made-up courses.</figcaption>
+                            </figure>
+                        </div>
+                        <div class="section-card">
+                            <h3 class="card-heading">2. Yesterday’s list beats an empty box</h3>
+                            <p>Each source fails on its own. If one doesn’t deliver, its section keeps the last good copy for up to 48 hours and says which day it’s from. If every source is down with nothing recent to show, no new page goes out.</p>
+                            <figure class="case-figure">
+                                <img src="images/scottie/carried-over.webp" alt="“Exam prep” panel with an amber note: “This is the reading and questions from Oct 13, kept because today’s didn’t come through.” Yesterday’s reading list sits below it." class="case-img" width="1392" height="1006" loading="lazy" decoding="async">
+                                <figcaption class="case-caption">A failed morning, staged with made-up data. The empty “Concept checks” column is the part I switched off.</figcaption>
+                            </figure>
+                        </div>
+                        <div class="section-card">
+                            <h3 class="card-heading">3. “It’s not in your notes” is an answer</h3>
+                            <p>Ask searches my course notes, and Claude answers from what it finds, naming the file and pages. If the notes don’t cover the question, it’s told to say so.</p>
+                            <p>I didn’t want to rely on instructions alone, so the page checks too. An answer that doesn’t name a file Claude opened gets withheld. A citation still doesn’t prove the answer is right, but it tells me where to look.</p>
+                            <figure class="case-figure">
+                                <img src="images/scottie/ask.webp" alt="“Ask” panel. “How does a star form?” gets a short answer citing astro-week-05.pdf, pages 1-12. “What is a black hole?” gets “I couldn’t find this in your course notes, so I can’t answer it.”" class="case-img" width="1392" height="1014" loading="lazy" decoding="async">
+                                <figcaption class="case-caption">The real panel with made-up notes. Both replies are stand-ins written for this screenshot, not live Claude answers.</figcaption>
+                            </figure>
+                        </div>
+                        <div class="section-card">
+                            <h3 class="card-heading">4. Flag it now, see it before the exam</h3>
+                            <p>When something doesn’t stick, I tap the flag beside it and note why. Two weeks before that course’s exam, the page reminds me.</p>
+                            <figure class="case-figure"><div class="case-img-grid">
+                                <img src="images/scottie/flag-1.webp" alt="Phone view of a reading list with four items from three made-up courses. Each has a small flag button on the right." class="case-img" width="780" height="1240" loading="lazy" decoding="async">
+                                <img src="images/scottie/flag-2.webp" alt="Phone view of the “To relearn” panel. A form is filled in with the course and file, plus the note “which stories have an ark”." class="case-img" width="780" height="1240" loading="lazy" decoding="async">
+                                <img src="images/scottie/flag-3.webp" alt="Phone view after adding the flag. Two orange reminders read “Intro to Astronomy midterm in 6 days” and “World Mythology quiz in 13 days”." class="case-img" width="780" height="1240" loading="lazy" decoding="async">
+                            </div>
+                            <figcaption class="case-caption">Flag a reading, say what didn’t stick, get the reminder. Made-up courses again.</figcaption></figure>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 05 Outcome -->
+                <section id="outcome" class="case-section">
+                    <div class="section-tag">05 Outcome</div>
+                    <h2 class="section-heading">I should have built the page before the agents</h2>
+                    <div class="section-body">
+                        <p>The page, reading plan, Ask and flags are built. The question and flashcard writer exists and was tested in parts, but it isn’t in the morning run. I have no numbers on whether any of this improved my studying, so I won’t claim it did.</p>
+                        <p>What I’d do differently is the order. I spent the early weeks on the most ambitious part. The useful part was simpler: open one page, know what’s next, and trust what it says about itself.</p>
+                        <p>The open question is the flags. They remind me, but they don’t change the reading plan yet. Should they?</p>
+                    </div>
+                </section>
+
+                <!-- Previous / Next Study Pagination -->
+                <nav class="study-pagination" aria-label="More case studies">
+                    <a href="tern-case-study.html" class="pagination-btn">
+                        <span class="pagination-label">← Previous Case Study</span>
+                        <span class="pagination-title">Tern</span>
+                    </a>
+                    <a href="wundr-case-study.html" class="pagination-btn is-next">
+                        <span class="pagination-label">Next Case Study →</span>
+                        <span class="pagination-title">Wundr</span>
+                    </a>
+                </nav>
+            </main>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>thanks for scrolling. let's talk.</p>
+        <nav aria-label="Contact">
+            <a href="mailto:jiayihong52@gmail.com">[email]</a>
+            <a href="https://www.linkedin.com/in/jiayiihong/" target="_blank" rel="noopener noreferrer">[linkedin]</a>
+            <a href="https://x.com/jiayiihong" target="_blank" rel="noopener noreferrer">[x]</a>
+            <a href="https://github.com/jiayiihong25" target="_blank" rel="noopener noreferrer">[github]</a>
+        </nav>
+    </footer>
+
+    <script src="script.js?v=20261231"></script>
+</body>
+</html>
