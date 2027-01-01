@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Tern – Jia Yi Hong</title>
+    <meta name="description" content="A job application tool I design and build with a team of three. Start with a resume, answer only what's missing, and approve what gets sent.">
+    <meta name="theme-color" content="#0a0a0f">
+    <link rel="canonical" href="https://www.jiayihong.ca/tern-case-study.html">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Jia Yi Hong">
+    <meta property="og:title" content="Tern – Jia Yi Hong">
+    <meta property="og:description" content="A job application tool I design and build with a team of three. Start with a resume, answer only what's missing, and approve what gets sent.">
+    <meta property="og:url" content="https://www.jiayihong.ca/tern-case-study.html">
+    <meta property="og:image" content="https://www.jiayihong.ca/images/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jia Yi Hong, product designer and growth">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="styles.css?v=20270101">
+    <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/eb-garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+    <a href="#main" class="skip-link">skip to content</a>
+    <header class="global-nav">
+        <a href="index.html" class="nav-brand">jiayi.</a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html#work" class="nav-link">work</a></li>
+                <li><a href="about.html" class="nav-link">about</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <canvas id="star-canvas" aria-hidden="true"></canvas>
+    <img src="images/background_gradient.svg" id="background-gradient" alt="">
+
+    <div class="case-study-wrapper">
+        <div class="case-study-layout">
+            <!-- Pinned Sticky TOC Sidebar -->
+            <aside class="sticky-toc-container">
+                <a href="index.html#work" class="toc-back-link">← all work</a>
+                <nav class="sticky-toc" aria-label="On this page">
+                    <a href="#context" class="toc-link active"><span class="toc-num">01</span> context</a>
+                    <a href="#problem" class="toc-link"><span class="toc-num">02</span> problem</a>
+                    <a href="#process" class="toc-link"><span class="toc-num">03</span> process</a>
+                    <a href="#solution" class="toc-link"><span class="toc-num">04</span> solution</a>
+                    <a href="#outcome" class="toc-link"><span class="toc-num">05</span> outcome</a>
+                </nav>
+            </aside>
+
+            <!-- Main Case Study Content -->
+            <main id="main" class="case-study-main">
+                <header class="case-hero">
+                    <h1 class="case-title">Tern: Apply to Jobs Without the Forms</h1>
+                    <p class="case-subtitle">Add your resume. Tern finds US and Canada jobs, fills in the applications and sends the ones you approve.</p>
+                    <div class="case-meta-grid">
+                        <div class="meta-col">
+                            <span class="meta-label">Role</span>
+                            <span class="meta-val">Product Design &amp; Build</span>
+                        </div>
+                        <div class="meta-col">
+                            <span class="meta-label">Team</span>
+                            <span class="meta-val">3 people</span>
+                        </div>
+                        <div class="meta-col">
+                            <span class="meta-label">Timeline</span>
+                            <span class="meta-val">Nov 2026 – now</span>
+                        </div>
+                        <div class="meta-col">
+                            <span class="meta-label">My focus</span>
+                            <span class="meta-val">Onboarding, sign-in, homepage, portal UI</span>
+                        </div>
+                    </div>
+
+                    <!-- Outcome-First Summary Box -->
+                    <div class="hero-outcome-box">
+                        <div class="outcome-tag">⚡ Key Outcome</div>
+                        <div class="outcome-statement">Live at ternapply.com. You can go from a resume to jobs that fit before making an account, and applications wait for your OK unless you choose otherwise.</div>
+                    </div>
+
+                    <a href="https://ternapply.com/" target="_blank" rel="noopener noreferrer" class="figma-button">
+                        Visit ternapply.com ↗
+                    </a>
+                </header>
+
+                <figure class="case-cover">
+                    <img src="images/tern/landing.webp" alt="Tern homepage. The headline says “Land interviews without ever looking at a job portal”, beside an application form filled in for a made-up person, Alex Chen." class="case-img" width="1760" height="935">
+                    <figcaption class="case-caption">The live homepage. Alex Chen is made up. In these screenshots I swapped company logos for plain icons.</figcaption>
+                </figure>
+
+                <!-- 01 Context -->
+                <section id="context" class="case-section">
+                    <div class="section-tag">01 Context</div>
+                    <h2 class="section-heading">Every application asks for the same facts again</h2>
+                    <div class="section-body">
+                        <p>Name, school, work authorization, then the next form asks for all of it again. Tern does that part. It pulls jobs straight from company job boards, fills in each form from your profile, and tracks the replies.</p>
+                        <p>There are three of us. Most of my work has been the parts a new person meets first: the homepage, sign-in, setup, and how the portal reads.</p>
+                    </div>
+                </section>
+
+                <!-- 02 Problem -->
+                <section id="problem" class="case-section">
+                    <div class="section-tag">02 Problem</div>
+                    <h2 class="section-heading">Saving someone time is easy to promise. Speaking for them is harder.</h2>
+                    <div class="section-body">
+                        <p>An application goes out under your name. That gave us two problems that pull against each other:</p>
+                        <div class="section-card">
+                            <p><strong>Ask too much</strong> and Tern is one more form to fill in.</p>
+                            <p><strong>Ask too little</strong> and it sends an employer something you never said.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 03 Process -->
+                <section id="process" class="case-section">
+                    <div class="section-tag">03 Process</div>
+                    <h2 class="section-heading">I took two things off the homepage: a requirement and a scare</h2>
+                    <div class="section-body">
+                        <h3 class="card-heading">You no longer need an AI agent</h3>
+                        <p>Tern can work through an AI agent like Claude, and an earlier homepage said you needed one. By then you could apply from the website, so the page was asking for something people didn’t need. I rewrote the page to open with "Add your resume", made the resume step one, and changed the FAQ to ask "Do I need an AI agent?" The answer starts with "No."</p>
+                        <h3 class="card-heading">No more "it's already too late"</h3>
+                        <p>The homepage also told people that if they were finding jobs on LinkedIn, it was "already too late", and counted the applicants ahead of them. I took both out. People looking for work have enough pressure. The section now says what Tern does.</p>
+                        <figure class="case-figure">
+                            <img src="images/tern/source.webp" alt="Homepage section reading “Find jobs at the source, not on LinkedIn”, beside a list of applicants where “You, applied with Tern” is number 7 and “You, found it on LinkedIn” is number 143." class="case-img" width="1600" height="544" loading="lazy" decoding="async">
+                            <figcaption class="case-caption">The drawing stayed. The warning and the count of other applicants went.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <!-- 04 Solution -->
+                <section id="solution" class="case-section">
+                    <div class="section-tag">04 Solution</div>
+                    <h2 class="section-heading">Ask once, show the answer, wait for a yes</h2>
+                    <div class="section-body">
+                        <div class="section-card">
+                            <h3 class="card-heading">1. Start with the resume, not an account</h3>
+                            <p>I built a start page where you drop in a resume, check what Tern read, and tap through a few questions, one at a time. If the resume already says something, like your country, Tern skips that question. Then you pick a job, and only then sign up.</p>
+                            <p>The trade: someone can leave before we have their email, but they see jobs that fit before we ask for it.</p>
+                            <figure class="case-figure"><div class="case-img-grid">
+                                <img src="images/tern/start-drop.webp" alt="Phone screen: “Drop your resume. We’ll find jobs that fit.” A dashed upload box sits above the line “No account needed to start.”" class="case-img" width="780" height="1000" loading="lazy" decoding="async">
+                                <img src="images/tern/start-where.webp" alt="Phone screen asking “Where do you want to work?” with three choices: Toronto, Remote, or Anywhere in Canada. The header says 130 jobs fit." class="case-img" width="780" height="1000" loading="lazy" decoding="async">
+                                <img src="images/tern/start-pick.webp" alt="Phone screen asking “Which one do you want first?” with two sample jobs, each showing the reason it matched." class="case-img" width="780" height="1000" loading="lazy" decoding="async">
+                            </div>
+                            <figcaption class="case-caption">The live start page with a made-up resume. The jobs in the last screen are samples.</figcaption></figure>
+                        </div>
+                        <div class="section-card">
+                            <h3 class="card-heading">2. Don't ask the same thing twice</h3>
+                            <p>Employers often ask whether you've worked there before. If several of your open applications at one company ask it the same way, I made Tern ask you once and fill in the others.</p>
+                            <p>The hard part was deciding where to stop. Two questions can look alike and mean different things, so consent, legal and demographic questions stay with their own application. That means a little more tapping, on purpose.</p>
+                        </div>
+                        <div class="section-card">
+                            <h3 class="card-heading">3. Nothing sends until you say so</h3>
+                            <p>Applications wait for approval by default. If you'd rather not check each one, you can turn on "Apply for me". That setting used to have two names, so I gave it one everywhere.</p>
+                            <figure class="case-figure">
+                            <img src="images/tern/faq.webp" alt="Part of Tern’s FAQ with “Will anything send without my OK?” open. The answer: No. Applications wait for your approval unless you turn on “Apply for me”." class="case-img" width="1530" height="322" loading="lazy" decoding="async">
+                            <figcaption class="case-caption">The answer on the homepage.</figcaption>
+                        </figure>
+                        </div>
+                        <div class="section-card">
+                            <h3 class="card-heading">4. Make final things look final</h3>
+                            <p>When I moved Tern to its new orange and ivory look, I put anything final on receipt paper with a torn edge: the price on the homepage, and an application once it's sent.</p>
+                            <figure class="case-figure">
+                            <img src="images/tern/pricing.webp" alt="Homepage pricing drawn as a paper receipt with a torn bottom edge: 500 applications, $10, no subscription." class="case-img" width="1600" height="898" loading="lazy" decoding="async">
+                            <figcaption class="case-caption">Pricing on the homepage.</figcaption>
+                        </figure>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 05 Outcome -->
+                <section id="outcome" class="case-section">
+                    <div class="section-tag">05 Outcome</div>
+                    <h2 class="section-heading">I cut a promise as filler, and the question came back</h2>
+                    <div class="section-body">
+                        <p>Early on I swept the site for obvious copy. One line I cut was "Nothing sends without your OK", along with the FAQ question about it. I treated both as filler.</p>
+                        <p>The question is back on the homepage now. Short copy is still my default, but when a product acts in your name, reassurance is information.</p>
+                        <p>The open question is "Apply for me": once you've told Tern to stop asking, how much should it still show you?</p>
+                    </div>
+                </section>
+
+                <!-- Previous / Next Study Pagination -->
+                <nav class="study-pagination" aria-label="More case studies">
+                    <a href="plover-case-study.html" class="pagination-btn">
+                        <span class="pagination-label">← Previous Case Study</span>
+                        <span class="pagination-title">Plover</span>
+                    </a>
+                    <a href="wundr-case-study.html" class="pagination-btn is-next">
+                        <span class="pagination-label">Next Case Study →</span>
+                        <span class="pagination-title">Wundr</span>
+                    </a>
+                </nav>
+            </main>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>thanks for scrolling. let's talk.</p>
+        <nav aria-label="Contact">
+            <a href="mailto:jiayihong52@gmail.com">[email]</a>
+            <a href="https://www.linkedin.com/in/jiayiihong/" target="_blank" rel="noopener noreferrer">[linkedin]</a>
+            <a href="https://x.com/jiayiihong" target="_blank" rel="noopener noreferrer">[x]</a>
+            <a href="https://github.com/jiayiihong25" target="_blank" rel="noopener noreferrer">[github]</a>
+        </nav>
+    </footer>
+
+    <script src="script.js?v=20270101"></script>
+</body>
+</html>
