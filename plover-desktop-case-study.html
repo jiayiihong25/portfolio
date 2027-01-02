@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Plover, the first version – Jia Yi Hong</title>
+    <meta name="description" content="The first version of Plover: a desktop overlay, built by a team of two, that broke a goal into steps and filled a progress bar. Since replaced.">
+    <meta name="theme-color" content="#0a0a0f">
+    <link rel="canonical" href="https://www.jiayihong.ca/plover-desktop-case-study.html">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Jia Yi Hong">
+    <meta property="og:title" content="Plover, the first version – Jia Yi Hong">
+    <meta property="og:description" content="The first version of Plover: a desktop overlay, built by a team of two, that broke a goal into steps and filled a progress bar. Since replaced.">
+    <meta property="og:url" content="https://www.jiayihong.ca/plover-desktop-case-study.html">
+    <meta property="og:image" content="https://www.jiayihong.ca/images/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jia Yi Hong, product designer and growth">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="styles.css?v=20270101">
+    <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/eb-garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        .version-note {
+            margin-bottom: 28px;
+            font-size: 14px;
+            line-height: 1.7;
+            color: rgba(203, 209, 220, 0.9);
+        }
+
+        .version-note a {
+            color: #60a5fa;
+        }
+
+        @media (max-width: 900px) {
+            .version-note {
+                font-size: 1rem;
+            }
+
+            .version-note a {
+                display: inline-flex;
+                align-items: center;
+                min-height: 44px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main" class="skip-link">skip to content</a>
+    <header class="global-nav">
+        <a href="index.html" class="nav-brand">jiayi.</a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html#work" class="nav-link">work</a></li>
+                <li><a href="about.html" class="nav-link">about</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <canvas id="star-canvas" aria-hidden="true"></canvas>
+    <img src="images/background_gradient.svg" id="background-gradient" alt="">
+
+    <div class="case-study-wrapper">
+        <div class="case-study-layout">
+            <!-- Pinned Sticky TOC Sidebar -->
+            <aside class="sticky-toc-container">
+                <a href="index.html#work" class="toc-back-link">← all work</a>
+                <nav class="sticky-toc" aria-label="On this page">
+                    <a href="#context" class="toc-link active"><span class="toc-num">01</span> context</a>
+                    <a href="#problem" class="toc-link"><span class="toc-num">02</span> problem</a>
+                    <a href="#process" class="toc-link"><span class="toc-num">03</span> process</a>
+                    <a href="#solution" class="toc-link"><span class="toc-num">04</span> solution</a>
+                    <a href="#outcome" class="toc-link"><span class="toc-num">05</span> outcome</a>
+                </nav>
+            </aside>
+
+            <!-- Main Case Study Content -->
+            <main id="main" class="case-study-main">
+                <header class="case-hero">
+                    <p class="section-card version-note"><strong>This is the first version of Plover, kept as a record.</strong> A team of two, me and one teammate, built it as a desktop app in 2026. We deleted it that October and replaced it with a Chrome extension, so you can't download what's shown here. <a href="plover-case-study.html">Read the case study for Plover today</a>.</p>
+                    <h1 class="case-title">Plover: The Progress Bar That Works</h1>
+                    <p class="case-subtitle">A local-first desktop agent that turns a vague goal into a structured plan and shows the same kind of live, closing-the-ring progress a Fitbit shows a runner — applied to work that's mentally, not physically, demanding.</p>
+                    <div class="case-meta-grid">
+                        <div class="meta-col">
+                            <span class="meta-label">Role</span>
+                            <span class="meta-val">Product Designer &amp; Builder</span>
+                        </div>
+                        <div class="meta-col">
+                            <span class="meta-label">Timeline</span>
+                            <span class="meta-val">2025–2026</span>
+                        </div>
+                        <div class="meta-col">
+                            <span class="meta-label">Context</span>
+                            <span class="meta-val">Ambient Computing &amp; AI Interaction</span>
+                        </div>
+                        <div class="meta-col">
+                            <span class="meta-label">Stack</span>
+                            <span class="meta-val">Electron, React, TypeScript, SQLite</span>
+                        </div>
+                    </div>
+
+                    <!-- Outcome-First Summary Box -->
+                    <div class="hero-outcome-box">
+                        <div class="outcome-tag">⚡ Key Outcome</div>
+                        <div class="outcome-statement">Built Plover from a pure Planner function to a working desktop app: onboarding that teaches the product's mental model before the empty state, a window-read pipeline that asked for permission first, and a floating overlay whose fill bar borrows the exact psychological loop that gets someone to close their Fitbit rings — pointed at a thesis draft instead of a run.</div>
+                    </div>
+
+                    <a href="plover-case-study.html" class="figma-button">
+                        See Plover today →
+                    </a>
+                </header>
+
+                <!-- Hero Demo Showcase Video -->
+                <div class="case-cover">
+                    <video data-autoplay loop muted playsinline controls preload="none" poster="images/posters/plover-demo.webp" width="960" height="540" aria-label="Plover demo: a thesis goal is typed in, split into five steps, and the overlay fills from 0% to 100% as the draft gets written">
+                        <source src="Plover-Demo.mp4" type="video/mp4">
+                    </video>
+                </div>
+
+                <!-- 01 Context -->
+                <section id="context" class="case-section">
+                    <div class="section-tag">01 Context</div>
+                    <h2 class="section-heading">Fitness trackers solved this for the body. Nothing solved it for the desk.</h2>
+                    <div class="section-body">
+                        <p>A ring, a streak, a percentage closing in real time as you move — fitness trackers solved motivation for physical effort years ago. Knowledge work has no equivalent. "Finish the methods section" or "ship this feature" has no obvious next physical action, no ambient feedback loop, and no visible signal that you're 65% of the way there instead of 15%.</p>
+                        <p>Plover's core bet: if you can build a system that reads what someone is actually doing and reflects it back as a filling bar, you can borrow the exact mechanism that gets someone to close their rings — and point it at a thesis draft or a slide deck instead of a run.</p>
+
+                        <div class="section-card">
+                            <h3 class="card-heading">The literal pitch, first screen, before any setup</h3>
+                            <p>"The Progress Bar That Works." Plover is a small overlay that sits beside whatever window you're working in, breaks a goal into concrete steps, and quietly fills as the real work gets done.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 02 Problem -->
+                <section id="problem" class="case-section">
+                    <div class="section-tag">02 Problem</div>
+                    <h2 class="section-heading">Onboarding has to teach a mental model before it can sell a feature</h2>
+                    <div class="section-body">
+                        <p>The hard design problem wasn't the overlay itself — it was getting someone from "never heard of this" to "I trust a piece of software to watch my screen" in under two minutes, without a single support ticket about privacy. Three things had to happen before the user was left alone with an empty dashboard:</p>
+
+                        <div class="section-card">
+                            <h3 class="card-heading is-accent">1. Prove the artifact before asking for anything</h3>
+                            <p>Telling someone "it's a progress bar for your brain" is abstract. Showing them the actual overlay component, live, on the first screen, is not.</p>
+                        </div>
+
+                        <div class="section-card">
+                            <h3 class="card-heading is-accent">2. Resolve the privacy objection at the exact moment it's raised</h3>
+                            <p>A screen-recording permission prompt is the single highest-anxiety moment in the whole flow. Burying the privacy pitch in a settings page later means the user has already made up their mind by then.</p>
+                        </div>
+
+                        <div class="section-card">
+                            <h3 class="card-heading is-accent">3. Make the first real task real, not a sandbox</h3>
+                            <p>A tutorial task that gets thrown away teaches nothing about daily use. The user's actual thesis chapter or actual feature needed to be the one being decomposed and tracked, on day one.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 03 Process -->
+                <section id="process" class="case-section">
+                    <div class="section-tag">03 Process</div>
+                    <h2 class="section-heading">A 4-stage onboarding stepper: Welcome → Setup → First task → Done</h2>
+                    <div class="section-body">
+                        <p>Every screen in the stepper either teaches vocabulary the product will use later (<code>observing</code>, the fill bar, the step list) or resolves a trust objection at the moment it's most salient — so by the time the user reaches the empty Home screen, they already know what the bar means and why it's safe.</p>
+
+                        <div class="section-card">
+                            <h3 class="card-heading">Welcome — show the real artifact, not a mockup</h3>
+                            <p>The screen splits in two: left is the pitch in plain language ("The Progress Bar That Works") with a single <em>Get Started</em> CTA, right is a live-playing demo of the actual overlay in motion. The user sees the real thing they're being sold before they've done anything.</p>
+                        </div>
+
+                        <div class="section-card">
+                            <h3 class="card-heading">Use case → Permission — a lightweight categorization step, then the trust pitch</h3>
+                            <p>"What tasks can Plover help you track?" — essays &amp; papers, reading &amp; research, problem sets, digital projects, daily study sessions — isn't friction for its own sake; it primes the AI decomposition step to feel tailored rather than generic. Then comes the screen we spent the most time on: "Now, let's turn it on," immediately paired with the guarantee that macOS's own permission dialog can't state on its own — Plover only reads the one window you pick, next.</p>
+                        </div>
+
+                        <div class="section-card">
+                            <h3 class="card-heading">First task — used for real, inside onboarding</h3>
+                            <p>"Now let's start your first task," framed explicitly as "This is exactly how you'll use Plover every day," not a sandboxed tutorial. The user types a real goal ("Finish the methods section of my thesis"), picks a cadence — one-off, daily, or weekly — and hits <em>Break into steps →</em>, which fires the actual AI decomposition feature. Every generated step stays fully editable: renamed, reordered, deleted, or supplemented before tracking starts. The next screen asks one more real question — "Which window should I watch?" — with the same privacy line repeated in the user's own next decision: "I only look at the one window you pick — never the rest of your screen."</p>
+                        </div>
+
+                        <figure class="case-figure">
+                            <img src="images/plover/step-1-modal.jpg" alt="Plover new task window over a thesis document. It asks “What are you working on?” and the answer reads “Finish the methods section of my thesis”, with One-off, Daily and Weekly options and a Break into steps button." class="case-img" width="1920" height="1080" loading="lazy" decoding="async">
+                            <figcaption class="case-caption">Figure 1: Starting a task. One real goal, one cadence, then <em>Break into steps</em>.</figcaption>
+                        </figure>
+
+                        <figure class="case-figure">
+                            <img src="images/plover/step-2-breakdown.jpg" alt="Plover listing five suggested steps for “Finish the methods section”, from Outline the section to Proofread and finalize, each with a drag handle, plus an Add a step link." class="case-img" width="1920" height="1080" loading="lazy" decoding="async">
+                            <figcaption class="case-caption">Figure 2: The AI-generated step breakdown for that goal, fully editable before tracking starts.</figcaption>
+                        </figure>
+
+                        <figure class="case-figure">
+                            <img src="images/plover/step-3-privacy.jpg" alt="Plover asking “Which window should I watch?” above two open windows, with a Google Docs thesis draft selected. The text says Plover only looks at the chosen window and never saves screenshots." class="case-img" width="1920" height="1080" loading="lazy" decoding="async">
+                            <figcaption class="case-caption">Figure 3: Choosing the one window Plover can watch, with the privacy promise beside the decision.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <!-- 04 Solution -->
+                <section id="solution" class="case-section">
+                    <div class="section-tag">04 Solution</div>
+                    <h2 class="section-heading">The overlay, the Home dashboard, and the Fitbit theory made literal</h2>
+                    <div class="section-body">
+                        <p>A Fitbit ring works because it closes the loop between an action you took and a number that moved, with almost no delay and almost no effort to report it. Plover is trying to build that same loop for tasks where the "sensor" isn't a heart-rate monitor but a permissioned read of the window you're actually working in.</p>
+
+                        <div class="section-card">
+                            <h3 class="card-heading">A persistent overlay borrowed from fitness-app visual grammar</h3>
+                            <p>The core object is a small, collapsible, always-on pill carrying a status word (<code>observing</code>), a task name, a percentage, and a fill bar with a rounded, softly-glowing leading edge — closer to a charging ring than a flat progress bar. Expanding it reveals the step checklist underneath: each completed step gets a checkmark and strikethrough, the current step is marked <code>now</code> — the same visual grammar as a workout app's set-by-set breakdown.</p>
+                        </div>
+
+                        <figure class="case-figure">
+                            <img src="images/plover/step-4-tracking.jpg" alt="Collapsed Plover overlay floating above a thesis draft in progress. It reads “observing, Draft — methods, 74%” over a partly filled bar." class="case-img" width="1920" height="1080" loading="lazy" decoding="async">
+                            <figcaption class="case-caption">Figure 4: The overlay collapsed while you write: status word, task name, live percentage and fill bar.</figcaption>
+                        </figure>
+
+                        <div class="section-card">
+                            <h3 class="card-heading">Home extends the same idiom to every task at once</h3>
+                            <p>Tasks group by cadence — One-off, Daily, Weekly — each row a name, a fill bar, and a percentage, with the active task expanded inline to its step list. Daily and Weekly tasks reset their bar on cadence, mirroring a fitness app's ring resetting at midnight: progress is a living number tied to real cadence, not a static checklist you manually clear.</p>
+                        </div>
+
+                        <div class="section-card">
+                            <h3 class="card-heading">Privacy shipped as architecture, not a policy page</h3>
+                            <p>Tasks and history lived in local SQLite. AI requests were proxied through a backend so no API key is ever exposed to the local build.</p>
+                        </div>
+
+                        <figure class="case-figure">
+                            <img src="images/plover/step-5-done.jpg" alt="Plover overlay marked Done with a green bar at 100%, fading out over the finished methods section." class="case-img" width="1920" height="1080" loading="lazy" decoding="async">
+                            <figcaption class="case-caption">Figure 5: A task closes out quietly — no report, no dashboard shared with anyone else.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <!-- 05 Outcome -->
+                <section id="outcome" class="case-section">
+                    <div class="section-tag">05 Outcome</div>
+                    <h2 class="section-heading">Built with architecture discipline, corrected by real usage</h2>
+                    <div class="section-body">
+                        <p>Plover was built from scratch around strict module boundaries: a pure Planner function (<code>goal + context → subtasks</code>), a typed store layer, and a Monitor/Inference/Nudge pipeline that's architected but deliberately not built yet — keeping the shipped phase scoped to capture → decompose → schedule → display.</p>
+
+                        <div class="section-card">
+                            <h3 class="card-heading">What real usage caught that a spec couldn't:</h3>
+                            <p><strong>In-progress tasks were being graded as skipped.</strong> The inference layer originally treated any task not marked done as abandoned. Fixing that — shipped as its own PR — came directly from watching how people actually leave tasks half-finished rather than in a binary complete/incomplete state.</p>
+                            <p><strong>The blended progress bar needed tuning after it shipped, not before.</strong> Folding the current step's own progress into the overall goal percentage, plus a toggleable "+X%" delta animation on completion, were designed, shipped, and then adjusted based on how the fill actually felt in daily use — the Fitbit-ring theory tested against a real, working build rather than staying a slide-deck idea.</p>
+                        </div>
+
+                        <div class="section-card">
+                            <h3 class="card-heading">Design principles that held up:</h3>
+                            <p><strong>1. Teach the vocabulary before you need it.</strong> Every onboarding screen introduces a word or object the product will lean on later, so nothing in the empty-state Home screen is unfamiliar.</p>
+                            <p><strong>2. Resolve trust at the moment of friction, not before or after it.</strong> The privacy pitch works because it sits directly against the permission prompt — not in a settings page the user never opens.</p>
+                            <p><strong>3. Single-player by design.</strong> No team dashboard, no manager view, nothing shared. Progress that reflects only your own effort is the whole premise — a surveillance layer would have undone the trust the onboarding spends its entire flow building.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Previous / Next Study Pagination -->
+                <nav class="study-pagination" aria-label="More case studies">
+                    <a href="bucket-case-study.html" class="pagination-btn">
+                        <span class="pagination-label">← Previous Case Study</span>
+                        <span class="pagination-title">Buckets</span>
+                    </a>
+                    <a href="wundr-case-study.html" class="pagination-btn is-next">
+                        <span class="pagination-label">Next Case Study →</span>
+                        <span class="pagination-title">Wundr</span>
+                    </a>
+                </nav>
+            </main>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>thanks for scrolling. let's talk.</p>
+        <nav aria-label="Contact">
+            <a href="mailto:jiayihong52@gmail.com">[email]</a>
+            <a href="https://www.linkedin.com/in/jiayiihong/" target="_blank" rel="noopener noreferrer">[linkedin]</a>
+            <a href="https://x.com/jiayiihong" target="_blank" rel="noopener noreferrer">[x]</a>
+            <a href="https://github.com/jiayiihong25" target="_blank" rel="noopener noreferrer">[github]</a>
+        </nav>
+    </footer>
+
+    <script src="script.js?v=20270101"></script>
+</body>
+</html>

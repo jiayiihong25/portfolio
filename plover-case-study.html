@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Plover – Jia Yi Hong</title>
-    <meta name="description" content="How I designed and built Plover, a local-first desktop overlay that breaks a goal into steps and fills a progress bar as you work.">
+    <meta name="description" content="Why we scrapped Plover's AI progress bar and rebuilt it as a Chrome extension with a small bird, a timer and a site blocker.">
     <meta name="theme-color" content="#0a0a0f">
     <link rel="canonical" href="https://www.jiayihong.ca/plover-case-study.html">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Jia Yi Hong">
     <meta property="og:title" content="Plover – Jia Yi Hong">
-    <meta property="og:description" content="How I designed and built Plover, a local-first desktop overlay that breaks a goal into steps and fills a progress bar as you work.">
+    <meta property="og:description" content="Why we scrapped Plover's AI progress bar and rebuilt it as a Chrome extension with a small bird, a timer and a site blocker.">
     <meta property="og:url" content="https://www.jiayihong.ca/plover-case-study.html">
     <meta property="og:image" content="https://www.jiayihong.ca/images/og.png">
     <meta property="og:image:width" content="1200">
@@ -23,6 +23,55 @@
     <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/eb-garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        .plover-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px 20px;
+        }
+
+        .plover-links > a:not(.figma-button) {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+        }
+
+        .plover-links > a:not(.figma-button),
+        .section-body p > a {
+            color: #60a5fa;
+        }
+
+        .plover-compare {
+            width: 100%;
+            margin: 28px 0;
+            border-collapse: collapse;
+            font-size: 14px;
+            line-height: 1.5;
+            color: rgba(203, 209, 220, 0.85);
+        }
+
+        .plover-compare th,
+        .plover-compare td {
+            padding: 12px 12px 12px 0;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .plover-compare th {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .plover-compare td:last-child {
+            color: #ffffff;
+        }
+
+        .plover-pair {
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+        }
+    </style>
 </head>
 <body>
     <a href="#main" class="skip-link">skip to content</a>
@@ -56,8 +105,8 @@
             <!-- Main Case Study Content -->
             <main id="main" class="case-study-main">
                 <header class="case-hero">
-                    <h1 class="case-title">Plover: The Progress Bar That Works</h1>
-                    <p class="case-subtitle">A local-first desktop agent that turns a vague goal into a structured plan and shows the same kind of live, closing-the-ring progress a Fitbit shows a runner — applied to work that's mentally, not physically, demanding.</p>
+                    <h1 class="case-title">Plover: from a progress bar that watched you to a bird that sits with you</h1>
+                    <p class="case-subtitle">Plover is a Chrome extension. A small bird sits in the corner of your page while you work, runs a Pomodoro timer and blocks the sites you pick.</p>
                     <div class="case-meta-grid">
                         <div class="meta-col">
                             <span class="meta-label">Role</span>
@@ -65,47 +114,51 @@
                         </div>
                         <div class="meta-col">
                             <span class="meta-label">Timeline</span>
-                            <span class="meta-val">2025–2026</span>
+                            <span class="meta-val">Oct 2026 to now</span>
                         </div>
                         <div class="meta-col">
-                            <span class="meta-label">Context</span>
-                            <span class="meta-val">Ambient Computing &amp; AI Interaction</span>
+                            <span class="meta-label">Team</span>
+                            <span class="meta-val">Two people</span>
                         </div>
                         <div class="meta-col">
                             <span class="meta-label">Stack</span>
-                            <span class="meta-val">Electron, React, TypeScript, SQLite</span>
+                            <span class="meta-val">Chrome extension, React, TypeScript</span>
                         </div>
                     </div>
 
-                    <!-- Outcome-First Summary Box -->
                     <div class="hero-outcome-box">
-                        <div class="outcome-tag">⚡ Key Outcome</div>
-                        <div class="outcome-statement">Built Plover from a pure Planner function to a shipped desktop app: onboarding that teaches the product's mental model before the empty state, a permissioned window-read pipeline with nothing persisted to disk, and a floating overlay whose fill bar borrows the exact psychological loop that gets someone to close their Fitbit rings — pointed at a thesis draft instead of a run.</div>
+                        <div class="outcome-tag">Key Outcome</div>
+                        <div class="outcome-statement">We deleted our first product, a desktop app where AI estimated your progress, and rebuilt Plover with no AI at all. It's live on the Chrome Web Store with a free plan and a Pro plan.</div>
                     </div>
 
-                    <a href="https://tryplover.com/" target="_blank" rel="noopener noreferrer" class="figma-button">
-                        Visit tryplover.com ↗
-                    </a>
+                    <div class="plover-links">
+                        <a href="https://chromewebstore.google.com/detail/mljdeimnoodcnlbdkcojejgmgbgjcand" target="_blank" rel="noopener noreferrer" class="figma-button">Chrome Web Store ↗</a>
+                        <a href="https://tryplover.com/" target="_blank" rel="noopener noreferrer">tryplover.com ↗</a>
+                        <a href="plover-desktop-case-study.html">the first version</a>
+                    </div>
                 </header>
 
-                <!-- Hero Demo Showcase Video -->
                 <div class="case-cover">
-                    <video data-autoplay loop muted playsinline controls preload="none" poster="images/posters/plover-demo.webp" width="960" height="540" aria-label="Plover demo: a thesis goal is typed in, split into five steps, and the overlay fills from 0% to 100% as the draft gets written">
-                        <source src="Plover-Demo.mp4" type="video/mp4">
-                    </video>
+                    <img src="images/plover/timer.webp" alt="Plover store image: “A cute focus buddy for your browser”. The extension popup shows a small bird standing above a 25:00 timer with 15 and 25 minute options, a Start timer button and a Focus mode switch." class="case-img" width="1280" height="800" fetchpriority="high">
                 </div>
 
                 <!-- 01 Context -->
                 <section id="context" class="case-section">
                     <div class="section-tag">01 Context</div>
-                    <h2 class="section-heading">Fitness trackers solved this for the body. Nothing solved it for the desk.</h2>
+                    <h2 class="section-heading">We had a working app, and it was the wrong product</h2>
                     <div class="section-body">
-                        <p>A ring, a streak, a percentage closing in real time as you move — fitness trackers solved motivation for physical effort years ago. Knowledge work has no equivalent. "Finish the methods section" or "ship this feature" has no obvious next physical action, no ambient feedback loop, and no visible signal that you're 65% of the way there instead of 15%.</p>
-                        <p>Plover's core bet: if you can build a system that reads what someone is actually doing and reflects it back as a filling bar, you can borrow the exact mechanism that gets someone to close their rings — and point it at a thesis draft or a slide deck instead of a run.</p>
+                        <p><a href="plover-desktop-case-study.html">The first Plover</a> was a desktop overlay. You typed a goal, AI split it into steps, and a bar filled as the app watched the window you worked in.</p>
+                        <p>In October 2026 I wrote the spec for a different Plover. The old one sold progress you could see. The new one would sell company: something friendly that makes it easier to start and stay on a task. By the end of the month the desktop app was deleted.</p>
 
-                        <div class="section-card">
-                            <h3 class="card-heading">The literal pitch, first screen, before any setup</h3>
-                            <p>"The Progress Bar That Works." Plover is a small overlay that sits beside whatever window you're working in, breaks a goal into concrete steps, and quietly fills as the real work gets done.</p>
+                        <div class="case-img-grid plover-pair">
+                            <figure>
+                                <img src="images/plover/before.webp" alt="The first Plover: a dark overlay above a thesis draft reading “observing, Draft — methods, 74%” over a partly filled bar." class="case-img" width="740" height="740" loading="lazy" decoding="async">
+                                <figcaption class="case-caption">Before: a bar that guesses how far you are.</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="images/plover/on-page.webp" alt="Plover today: a web page with a small player in the corner showing the bird and 17 minutes left, and an open panel with the timer, three task steps and a Focus mode switch." class="case-img" width="560" height="560" loading="lazy" decoding="async">
+                                <figcaption class="case-caption">Now: a bird, a clock and steps you tick off.</figcaption>
+                            </figure>
                         </div>
                     </div>
                 </section>
@@ -113,96 +166,84 @@
                 <!-- 02 Problem -->
                 <section id="problem" class="case-section">
                     <div class="section-tag">02 Problem</div>
-                    <h2 class="section-heading">Onboarding has to teach a mental model before it can sell a feature</h2>
+                    <h2 class="section-heading">The first version asked for too much and stood out too little</h2>
                     <div class="section-body">
-                        <p>The hard design problem wasn't the overlay itself — it was getting someone from "never heard of this" to "I trust a piece of software to watch my screen" in under two minutes, without a single support ticket about privacy. Three things had to happen before the user was left alone with an empty dashboard:</p>
+                        <ul class="section-list">
+                            <li><strong>The parts we built were already common.</strong> Our research found other tools already did AI step breakdown, overlays and screen capture.</li>
+                            <li><strong>The part that was new was a guess.</strong> Reading a window and deciding you're 74% done was the unsolved half of the idea.</li>
+                            <li><strong>It needed to see your screen.</strong> Setup stopped for a screen-recording permission.</li>
+                        </ul>
+                        <p>The new spec is for students and people on long solo projects who struggle to start, and who find plain timers and to-do lists too cold to stick with.</p>
 
-                        <div class="section-card">
-                            <h3 class="card-heading is-accent">1. Prove the artifact before asking for anything</h3>
-                            <p>Telling someone "it's a progress bar for your brain" is abstract. Showing them the actual overlay component, live, on the first screen, is not.</p>
-                        </div>
-
-                        <div class="section-card">
-                            <h3 class="card-heading is-accent">2. Resolve the privacy objection at the exact moment it's raised</h3>
-                            <p>A screen-recording permission prompt is the single highest-anxiety moment in the whole flow. Burying the privacy pitch in a settings page later means the user has already made up their mind by then.</p>
-                        </div>
-
-                        <div class="section-card">
-                            <h3 class="card-heading is-accent">3. Make the first real task real, not a sandbox</h3>
-                            <p>A tutorial task that gets thrown away teaches nothing about daily use. The user's actual thesis chapter or actual feature needed to be the one being decomposed and tracked, on day one.</p>
-                        </div>
+                        <table class="plover-compare">
+                            <caption class="visually-hidden">The first version of Plover compared with Plover today</caption>
+                            <thead>
+                                <tr><th scope="col"><span class="visually-hidden">Part of the product</span></th><th scope="col">First version</th><th scope="col">Today</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">Lives in</th><td>A desktop app</td><td>Your browser</td></tr>
+                                <tr><th scope="row">You see</th><td>A progress bar</td><td>A bird and the time left</td></tr>
+                                <tr><th scope="row">Steps</th><td>Suggested by AI</td><td>Written by you</td></tr>
+                                <tr><th scope="row">Progress</th><td>Estimated from your screen</td><td>You tick it off</td></tr>
+                                <tr><th scope="row">Access</th><td>Screen recording</td><td>None at install</td></tr>
+                            </tbody>
+                        </table>
                     </div>
                 </section>
 
                 <!-- 03 Process -->
                 <section id="process" class="case-section">
                     <div class="section-tag">03 Process</div>
-                    <h2 class="section-heading">A 4-stage onboarding stepper: Welcome → Setup → First task → Done</h2>
+                    <h2 class="section-heading">Four decisions that made it smaller</h2>
                     <div class="section-body">
-                        <p>Every screen in the stepper either teaches vocabulary the product will use later (<code>observing</code>, the fill bar, the step list) or resolves a trust objection at the moment it's most salient — so by the time the user reaches the empty Home screen, they already know what the bar means and why it's safe.</p>
-
                         <div class="section-card">
-                            <h3 class="card-heading">Welcome — show the real artifact, not a mockup</h3>
-                            <p>The screen splits in two: left is the pitch in plain language ("The Progress Bar That Works") with a single <em>Get Started</em> CTA, right is a live-playing demo of the actual overlay in motion. The user sees the real thing they're being sold before they've done anything.</p>
+                            <h3 class="card-heading">1. An extension, not a desktop app</h3>
+                            <p>My first spec kept the desktop. Two and a half weeks later I rewrote it for Chrome. Most of the work we design for happens in the browser, there's less to install, and site blocking could live inside the product instead of in a separate add-on.</p>
                         </div>
-
                         <div class="section-card">
-                            <h3 class="card-heading">Use case → Permission — a lightweight categorization step, then the trust pitch</h3>
-                            <p>"What tasks can Plover help you track?" — essays &amp; papers, reading &amp; research, problem sets, digital projects, daily study sessions — isn't friction for its own sake; it primes the AI decomposition step to feel tailored rather than generic. Then comes the screen we spent the most time on: "Now, let's turn it on," immediately paired with the guarantee that macOS's own permission dialog can't state on its own — Plover only reads the one window you pick, next.</p>
+                            <h3 class="card-heading">2. No screen watching</h3>
+                            <p>When a work block ends, Plover asks "Which step did you finish?" and you tell it. Once you report progress, there's nothing to watch. Plover asks for no site access at install, you choose where the bird appears, and it never reads the page.</p>
                         </div>
-
                         <div class="section-card">
-                            <h3 class="card-heading">First task — used for real, inside onboarding</h3>
-                            <p>"Now let's start your first task," framed explicitly as "This is exactly how you'll use Plover every day," not a sandboxed tutorial. The user types a real goal ("Finish the methods section of my thesis"), picks a cadence — one-off, daily, or weekly — and hits <em>Break into steps →</em>, which fires the actual AI decomposition feature. Every generated step stays fully editable: renamed, reordered, deleted, or supplemented before tracking starts. The next screen asks one more real question — "Which window should I watch?" — with the same privacy line repeated in the user's own next decision: "I only look at the one window you pick — never the rest of your screen."</p>
+                            <h3 class="card-heading">3. No AI</h3>
+                            <p>We kept AI step suggestions at first, as an optional extra. In December we cut those too, because of what they cost to run. Nothing else depended on a model, so the product still worked.</p>
                         </div>
-
-                        <figure class="case-figure">
-                            <img src="images/plover/step-1-modal.jpg" alt="Plover new task window over a thesis document. It asks “What are you working on?” and the answer reads “Finish the methods section of my thesis”, with One-off, Daily and Weekly options and a Break into steps button." class="case-img" width="1920" height="1080" loading="lazy" decoding="async">
-                            <figcaption class="case-caption">Figure 1: Starting a task. One real goal, one cadence, then <em>Break into steps</em>.</figcaption>
-                        </figure>
-
-                        <figure class="case-figure">
-                            <img src="images/plover/step-2-breakdown.jpg" alt="Plover listing five suggested steps for “Finish the methods section”, from Outline the section to Proofread and finalize, each with a drag handle, plus an Add a step link." class="case-img" width="1920" height="1080" loading="lazy" decoding="async">
-                            <figcaption class="case-caption">Figure 2: The AI-generated step breakdown for that goal, fully editable before tracking starts.</figcaption>
-                        </figure>
-
-                        <figure class="case-figure">
-                            <img src="images/plover/step-3-privacy.jpg" alt="Plover asking “Which window should I watch?” above two open windows, with a Google Docs thesis draft selected. The text says Plover only looks at the chosen window and never saves screenshots." class="case-img" width="1920" height="1080" loading="lazy" decoding="async">
-                            <figcaption class="case-caption">Figure 3: Choosing the one window Plover can watch, with the privacy promise beside the decision.</figcaption>
-                        </figure>
+                        <div class="section-card">
+                            <h3 class="card-heading">4. A character, not a chart</h3>
+                            <p>The bird is company, not a supervisor. It peeks over the timer, asks "Still on it?" in focus mode and hops when you finish a task. Drifting off never costs you anything.</p>
+                        </div>
                     </div>
                 </section>
 
                 <!-- 04 Solution -->
                 <section id="solution" class="case-section">
                     <div class="section-tag">04 Solution</div>
-                    <h2 class="section-heading">The overlay, the Home dashboard, and the Fitbit theory made literal</h2>
+                    <h2 class="section-heading">Easy to start, a little hard to quit</h2>
                     <div class="section-body">
-                        <p>A Fitbit ring works because it closes the loop between an action you took and a number that moved, with almost no delay and almost no effort to report it. Plover is trying to build that same loop for tasks where the "sensor" isn't a heart-rate monitor but a permissioned read of the window you're actually working in.</p>
+                        <p>I designed the popup's tabs, the small player that sits on your pages, the blocked page and the three-step setup. The look borrows its calm from Cats &amp; Soup, a cozy idle game: every screen is a small room with a wall, a floor and one thing that moves.</p>
 
-                        <div class="section-card">
-                            <h3 class="card-heading">A persistent overlay borrowed from fitness-app visual grammar</h3>
-                            <p>The core object is a small, collapsible, always-on pill carrying a status word (<code>observing</code>), a task name, a percentage, and a fill bar with a rounded, softly-glowing leading edge — closer to a charging ring than a flat progress bar. Expanding it reveals the step checklist underneath: each completed step gets a checkmark and strikethrough, the current step is marked <code>now</code> — the same visual grammar as a workout app's set-by-set breakdown.</p>
-                        </div>
+                        <h3 class="card-heading">The timer comes first, the task is optional</h3>
+                        <p>Open Plover and you see a clock and one button. If you have a big task, you write your own small steps and tick them off.</p>
 
                         <figure class="case-figure">
-                            <img src="images/plover/step-4-tracking.jpg" alt="Collapsed Plover overlay floating above a thesis draft in progress. It reads “observing, Draft — methods, 74%” over a partly filled bar." class="case-img" width="1920" height="1080" loading="lazy" decoding="async">
-                            <figcaption class="case-caption">Figure 4: The overlay collapsed while you write: status word, task name, live percentage and fill bar.</figcaption>
+                            <img src="images/plover/steps.webp" alt="Plover popup during a work block: 17:12 left in a ring, the bird peeking over the card, and the task “Write the intro of my history essay” with one of three steps ticked." class="case-img" width="1280" height="800" loading="lazy" decoding="async">
+                            <figcaption class="case-caption">A work block with your own steps under the clock.</figcaption>
                         </figure>
 
-                        <div class="section-card">
-                            <h3 class="card-heading">Home extends the same idiom to every task at once</h3>
-                            <p>Tasks group by cadence — One-off, Daily, Weekly — each row a name, a fill bar, and a percentage, with the active task expanded inline to its step list. Daily and Weekly tasks reset their bar on cadence, mirroring a fitness app's ring resetting at midnight: progress is a living number tied to real cadence, not a static checklist you manually clear.</p>
-                        </div>
-
-                        <div class="section-card">
-                            <h3 class="card-heading">Privacy shipped as architecture, not a policy page</h3>
-                            <p>All user data lives in local SQLite. The only outbound calls are AI decomposition requests, proxied through a backend so no API key is ever exposed to the local build. That's the same claim the onboarding permission screen makes — visible in the codebase, not just the copy.</p>
-                        </div>
+                        <h3 class="card-heading">Leaving a block takes a pause</h3>
+                        <p>If you set a limit for yourself, one impulse shouldn't undo it. Going back to work is one click. Opening a blocked site for a few minutes takes a 30-second wait, and ending focus mode takes 60. The shorter wait is on purpose: needing one page shouldn't end the whole session. You can turn focus mode off freely in its first minute, in case it was a mis-click.</p>
 
                         <figure class="case-figure">
-                            <img src="images/plover/step-5-done.jpg" alt="Plover overlay marked Done with a green bar at 100%, fading out over the finished methods section." class="case-img" width="1920" height="1080" loading="lazy" decoding="async">
-                            <figcaption class="case-caption">Figure 5: A task closes out quietly — no report, no dashboard shared with anyone else.</figcaption>
+                            <img src="images/plover/blocked.webp" alt="Plover blocked page for www.youtube.com reading “Blocked while focus mode is on”, with a green Back to work button above End focus early and Open for a few minutes." class="case-img" width="1280" height="800" loading="lazy" decoding="async">
+                            <figcaption class="case-caption">The blocked page. Back to work is the loudest button, and the exits stay visible.</figcaption>
+                        </figure>
+
+                        <h3 class="card-heading">Free is a whole product</h3>
+                        <p>Free has the bird, the timer, focus mode, tasks, three blocked sites and the last 7 days of history. Pro lifts the limits and adds a stopwatch and timer presets, for $1.99 a month. In the popup, the upgrade is one quiet line beside the limit it lifts.</p>
+
+                        <figure class="case-figure">
+                            <img src="images/plover/insights.webp" alt="Plover Insights tab with sample data: 1 hour 15 minutes today, 5 hours this week, and a bar for each day." class="case-img" width="1280" height="800" loading="lazy" decoding="async">
+                            <figcaption class="case-caption">Insights, with sample data. It counts time and finished Pomodoros, not a percentage.</figcaption>
                         </figure>
                     </div>
                 </section>
@@ -210,22 +251,11 @@
                 <!-- 05 Outcome -->
                 <section id="outcome" class="case-section">
                     <div class="section-tag">05 Outcome</div>
-                    <h2 class="section-heading">Built with architecture discipline, corrected by real usage</h2>
+                    <h2 class="section-heading">It's live, and it does less on purpose</h2>
                     <div class="section-body">
-                        <p>Plover was built from scratch around strict module boundaries: a pure Planner function (<code>goal + context → subtasks</code>), a typed store layer, and a Monitor/Inference/Nudge pipeline that's architected but deliberately not built yet — keeping the shipped phase scoped to capture → decompose → schedule → display.</p>
-
-                        <div class="section-card">
-                            <h3 class="card-heading">What real usage caught that a spec couldn't:</h3>
-                            <p><strong>In-progress tasks were being graded as skipped.</strong> The inference layer originally treated any task not marked done as abandoned. Fixing that — shipped as its own PR — came directly from watching how people actually leave tasks half-finished rather than in a binary complete/incomplete state.</p>
-                            <p><strong>The blended progress bar needed tuning after it shipped, not before.</strong> Folding the current step's own progress into the overall goal percentage, plus a toggleable "+X%" delta animation on completion, were designed, shipped, and then adjusted based on how the fill actually felt in daily use — the Fitbit-ring theory tested against a real, working build rather than staying a slide-deck idea.</p>
-                        </div>
-
-                        <div class="section-card">
-                            <h3 class="card-heading">Design principles that held up:</h3>
-                            <p><strong>1. Teach the vocabulary before you need it.</strong> Every onboarding screen introduces a word or object the product will lean on later, so nothing in the empty-state Home screen is unfamiliar.</p>
-                            <p><strong>2. Resolve trust at the moment of friction, not before or after it.</strong> The privacy pitch works because it sits directly against the permission prompt — not in a settings page the user never opens.</p>
-                            <p><strong>3. Single-player by design.</strong> No team dashboard, no manager view, nothing shared. Progress that reflects only your own effort is the whole premise — a surveillance layer would have undone the trust the onboarding spends its entire flow building.</p>
-                        </div>
+                        <p>Plover is on the <a href="https://chromewebstore.google.com/detail/mljdeimnoodcnlbdkcojejgmgbgjcand" target="_blank" rel="noopener noreferrer">Chrome Web Store</a> and works in Chrome, Edge, Brave and Arc. Anyone can sign up.</p>
+                        <blockquote class="case-pullquote">The progress bar needed a permission, a model and a guess. A checkbox needed none of them.</blockquote>
+                        <p>What's still a bet is the bird: whether a character keeps people coming back better than a plain timer does. I can't prove that yet.</p>
                     </div>
                 </section>
 
