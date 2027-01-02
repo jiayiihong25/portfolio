@@ -4,21 +4,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JiaYi Hong</title>
+    <title>About – Jia Yi Hong</title>
+    <meta name="description" content="Jiayi designs, builds and grows consumer software: building Plover, competing in case competitions and designing posters for student clubs at Western.">
+    <meta name="theme-color" content="#0a0a0f">
+    <link rel="canonical" href="https://www.jiayihong.ca/about.html">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Jia Yi Hong">
+    <meta property="og:title" content="About – Jia Yi Hong">
+    <meta property="og:description" content="Jiayi designs, builds and grows consumer software: building Plover, competing in case competitions and designing posters for student clubs at Western.">
+    <meta property="og:url" content="https://www.jiayihong.ca/about.html">
+    <meta property="og:image" content="https://www.jiayihong.ca/images/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jia Yi Hong, portfolio">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,600&family=Manrope:wght@500;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261231">
     <style>
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: #0B0E14;
-            overflow-y: auto;
-        }
-
         #star-canvas {
             position: fixed;
             top: 0;
@@ -42,39 +50,68 @@
 
         /* Specific Styles for About Page */
         .page-container {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
+            position: relative;
+            z-index: 10;
             width: 90%;
             max-width: 1000px;
+            min-height: 100vh;
+            min-height: 100svh;
+            margin: 0 auto;
+            padding: 90px 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            z-index: 10;
             gap: 50px;
         }
 
         .about-text {
             flex: 1;
-            color: rgba(203, 209, 220, 0.6);
+            min-width: 0;
+            /* Above the photos, so an open preview is never covered by them */
+            position: relative;
+            z-index: 1;
+            color: rgba(214, 220, 230, 0.88);
             font-family: "Manrope", sans-serif;
             font-weight: 500;
-            font-size: 14px;
-            line-height: 1.6;
-            white-space: pre-line;
+            font-size: 15px;
+            line-height: 1.65;
             backdrop-filter: blur(2px);
-            text-shadow: 0 0 2px #CBD1DC;
             padding: 20px;
         }
 
+        .about-text h1 {
+            font: inherit;
+            font-style: italic;
+        }
+
+        .about-text p {
+            margin-top: 20px;
+        }
+
+        .about-text p a {
+            color: rgba(235, 240, 255, 0.95);
+            text-decoration: underline;
+            text-decoration-color: rgba(203, 209, 220, 0.5);
+            text-underline-offset: 3px;
+            transition: color 0.3s ease;
+        }
+
+        .about-text p a:hover {
+            color: #ffffff;
+        }
+
+        .about-links {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px 18px;
+        }
+
         .about-btn {
-            color: rgba(203, 209, 220, 0.6);
-            text-decoration: none;
-            margin-right: 10px;
             display: inline-block;
-            transition: all 0.3s ease;
-            cursor: pointer;
+            padding: 4px 0;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
         }
 
         .about-btn:hover {
@@ -82,32 +119,89 @@
             text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
         }
 
+        .about-text .back-link {
+            margin-top: 28px;
+            font-size: 15px;
+            color: rgba(235, 240, 255, 0.95);
+        }
+
         .fast-typist-trigger {
-            position: relative;
-            color: rgba(235, 240, 255, 0.9);
+            font: inherit;
             font-weight: 700;
+            color: rgba(235, 240, 255, 0.95);
+            background: none;
+            border: 0;
+            padding: 0;
             text-decoration: underline dotted rgba(203, 209, 220, 0.6);
             text-underline-offset: 3px;
             cursor: pointer;
-            display: inline-block;
-            transition: all 0.3s ease;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
         }
 
         .fast-typist-trigger:hover {
             color: #ffffff;
-            transform: scale(1.03);
             text-shadow: 0 0 12px rgba(255, 255, 255, 0.8), 0 0 24px rgba(255, 255, 255, 0.4);
         }
 
-        .typist-preview {
+        /* Previews: opened by hover, keyboard focus or tap (see script below).
+           They hang off the whole line of text, so they always fit the column;
+           wide screens have the margin to centre them on their trigger. */
+        .preview-line {
+            position: relative;
+        }
+
+        .preview {
+            --tilt: 0deg;
             position: absolute;
             bottom: calc(100% + 12px);
-            left: 50%;
-            transform: translateX(-50%) translateY(10px) scale(0.95) rotate(0deg);
-            opacity: 0;
-            pointer-events: none;
+            left: 0;
+            max-width: 100%;
             z-index: 1000;
-            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translate(var(--center, 0), 10px) scale(0.95);
+            transform-origin: center bottom;
+            transition: opacity 0.35s ease, visibility 0.35s, transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .preview.is-below {
+            top: calc(100% + 12px);
+            bottom: auto;
+        }
+
+        .preview.is-open {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(var(--center, 0), 0) rotate(var(--tilt));
+        }
+
+        @media (min-width: 1200px) {
+            .preview-line {
+                position: static;
+            }
+
+            .preview-anchor {
+                position: relative;
+                display: inline-block;
+            }
+
+            .preview {
+                --center: -50%;
+                left: 50%;
+                max-width: none;
+            }
+
+            .typist-preview {
+                --tilt: 4deg;
+            }
+
+            .github-preview {
+                --tilt: -2deg;
+            }
+        }
+
+        .typist-preview {
             background: rgba(15, 20, 30, 0.85);
             padding: 6px;
             border-radius: 10px;
@@ -115,8 +209,6 @@
             backdrop-filter: blur(8px);
             border: 1px solid rgba(255, 255, 255, 0.12);
             width: 260px;
-            max-width: 80vw;
-            transform-origin: center bottom;
         }
 
         .typist-preview img {
@@ -126,38 +218,20 @@
             border-radius: 6px;
         }
 
-        .fast-typist-trigger:hover .typist-preview {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0) scale(1) rotate(4deg);
-        }
-
-        .github-trigger {
-            position: relative;
+        /* Landscape phones: small enough to fit above the text */
+        @media (max-height: 480px) {
+            .typist-preview {
+                width: 120px;
+            }
         }
 
         .github-preview {
-            position: absolute;
-            bottom: calc(100% + 14px);
-            left: 50%;
-            transform: translateX(-50%) translateY(10px) scale(0.95) rotate(0deg);
-            opacity: 0;
-            pointer-events: none;
-            z-index: 1000;
-            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             background: #0d1117;
             padding: 14px 16px 12px 16px;
             border-radius: 8px;
             box-shadow: 0 16px 36px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.12);
             border: 1px solid #30363d;
             width: 330px;
-            max-width: 90vw;
-            transform-origin: center bottom;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
-            text-align: left;
-            color: #e6edf3;
-            /* Don't inherit the link's hover glow or .about-text's pre-line wrapping */
-            text-shadow: none;
-            white-space: normal;
         }
 
         .github-preview svg {
@@ -166,16 +240,19 @@
             display: block;
         }
 
-        /* Only shown once real contribution data has been drawn into it */
-        .github-trigger.is-ready:hover .github-preview {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0) scale(1) rotate(-2deg);
+        @media (prefers-reduced-motion: reduce) {
+            .preview,
+            .about-photo {
+                transition: none;
+            }
         }
 
         .photo-container {
             width: 300px;
             height: 400px;
+            flex-shrink: 0;
             position: relative;
+            isolation: isolate;
         }
 
         .about-photo {
@@ -210,21 +287,13 @@
         @media (max-width: 768px) {
             .page-container {
                 flex-direction: column;
-                margin-top: 60px;
-                padding-bottom: 80px;
-                position: relative;
-                width: 95%;
-                left: auto;
-                top: auto;
-                transform: none;
-                margin-left: auto;
-                margin-right: auto;
+                gap: 20px;
+                padding: 100px 0 60px;
             }
 
             .photo-container {
                 width: 250px;
                 height: 350px;
-                margin-bottom: 20px;
             }
 
             .about-photo {
@@ -232,21 +301,13 @@
             }
 
             .about-text {
-                font-size: 13px;
-                padding: 15px;
+                flex: none;
+                max-width: 100%;
+                padding: 10px;
             }
         }
 
         @media (max-width: 480px) {
-            .page-container {
-                top: 40px;
-                padding-bottom: 40px;
-            }
-
-            .about-text {
-                font-size: 12px;
-            }
-
             .photo-container {
                 width: 200px;
                 height: 280px;
@@ -255,61 +316,53 @@
             .about-photo {
                 width: 150px;
             }
-
-            .about-text {
-                font-size: 12px;
-                padding: 10px;
-            }
-
-            .about-btn {
-                font-size: 12px;
-                margin-right: 8px;
-            }
         }
     </style>
 </head>
 
 <body>
+    <a href="#main" class="skip-link">skip to content</a>
     <header class="global-nav">
         <a href="index.html" class="nav-brand">jiayi.</a>
         <nav>
             <ul class="nav-links">
                 <li><a href="index.html#work" class="nav-link">work</a></li>
-                <li><a href="about.html" class="nav-link" style="color: #ffffff;">about</a></li>
+                <li><a href="about.html" class="nav-link" aria-current="page">about</a></li>
             </ul>
         </nav>
     </header>
-    <canvas id="star-canvas"></canvas>
-    <img src="images/background_gradient.svg" id="background-gradient" alt="Background Gradient">
+    <canvas id="star-canvas" aria-hidden="true"></canvas>
+    <img src="images/background_gradient.svg" id="background-gradient" alt="">
 
-
-    <div class="page-container">
+    <main id="main" class="page-container">
         <div class="photo-container">
-            <img src="images/jiayi-casual.webp" id="photo-casual" class="about-photo" alt="Jiayi Casual">
-            <img src="images/jiayi-professional.webp" id="photo-professional" class="about-photo"
-                alt="Jiayi Professional">
+            <img src="images/jiayi-casual.webp" id="photo-casual" class="about-photo" width="700" height="933"
+                alt="Jiayi in a museum gallery, looking up at a large gold-framed painting">
+            <img src="images/jiayi-professional.webp" id="photo-professional" class="about-photo" width="700"
+                height="1050" alt="Portrait of Jiayi smiling in a black suit and white shirt, in front of a stone wall">
         </div>
         <div class="about-text">
-            <i># about me</i>
-
-            hi! I'm jiayi
-
-            i love working with consumer software!
-            (whether im designing it or growing it or anything in between) 
-
-            outside of work i'm addicted to trying new food (add me on beli!). i'm also a pretty <span class="fast-typist-trigger">fast typist!<span class="typist-preview"><img src="images/typing.png" alt="Typing speed screenshot"></span></span>
-
-            always love to meet new people, feel free to reach out :) 
-            <div style="margin-top: 20px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">
-                <a href="mailto:jiayihong52@gmail.com" id="copy-email" class="about-btn">[jiayihong52@gmail.com]</a>
-                <a href="https://www.linkedin.com/in/jiayiihong/" target="_blank" class="about-btn">[Linkedin]</a>
-                <a href="https://x.com/jiayiihong" target="_blank" class="about-btn">[X]</a>
-                <a href="https://github.com/jiayiihong25" target="_blank" class="about-btn github-trigger">[GitHub]<span class="github-preview" aria-hidden="true"></span></a>
+            <h1># about me</h1>
+            <p>hi! i'm jiayi</p>
+            <p>i love working with consumer software!<br>(whether i'm designing it or growing it or anything in between)</p>
+            <p>i build <a href="https://tryplover.com/" target="_blank" rel="noopener noreferrer">plover</a>, a tool that helps you focus, and design posters for student clubs at western. i also do case comps with my teams: 1st of 400+ in western's 1220 case competition, and 2nd at toronto case summit 2025.</p>
+            <p class="preview-line">outside of work i'm addicted to trying new food (add me on beli!). i'm also a pretty
+                <span class="preview-anchor"><button type="button" class="fast-typist-trigger" aria-describedby="typist-preview">fast typist!</button><span class="preview typist-preview" id="typist-preview" role="tooltip"><img src="images/typing.png" width="490" height="423" decoding="async" alt="typing test results: a best of 198 wpm, and seven tests above 192 wpm, all at 100% accuracy"></span></span></p>
+            <p>always love to meet new people, feel free to reach out :)</p>
+            <div class="about-links preview-line">
+                <a href="mailto:jiayihong52@gmail.com" id="copy-email" class="about-btn" title="copy email address">[jiayihong52@gmail.com]</a>
+                <a href="https://www.linkedin.com/in/jiayiihong/" target="_blank" rel="noopener noreferrer" class="about-btn">[linkedin]</a>
+                <a href="https://x.com/jiayiihong" target="_blank" rel="noopener noreferrer" class="about-btn">[x]</a>
+                <span class="preview-anchor"><a href="https://github.com/jiayiihong25" target="_blank" rel="noopener noreferrer" class="about-btn github-trigger">[github]</a><span class="preview github-preview" id="github-preview" role="tooltip"></span></span>
             </div>
-            <br>
+            <span id="copy-status" class="visually-hidden" role="status" aria-live="polite"></span>
             <a href="index.html#work" class="back-link">[explore my work →]</a>
         </div>
-    </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>thanks for scrolling. let's talk.</p>
+    </footer>
 
     <!-- Inline script for page specific logic -->
     <script>
@@ -321,18 +374,75 @@
             professional.addEventListener('mouseenter', () => bringToFront(professional, casual));
         }
 
+        // Clicking the address copies it. Without clipboard access it stays a mailto link.
+        const EMAIL = 'jiayihong52@gmail.com';
         const emailBtn = document.getElementById('copy-email');
-        if (emailBtn) {
-            emailBtn.onclick = (e) => {
-                navigator.clipboard.writeText('jiayihong52@gmail.com').then(() => {
-                    const originalText = emailBtn.innerText;
-                    emailBtn.innerText = '[Copied to Clipboard!]';
-                    setTimeout(() => { emailBtn.innerText = originalText; }, 2000);
-                });
+        const copyStatus = document.getElementById('copy-status');
+        let copyTimer;
+        emailBtn.addEventListener('click', async (e) => {
+            if (!navigator.clipboard) return;
+            e.preventDefault();
+            try {
+                await navigator.clipboard.writeText(EMAIL);
+            } catch {
+                window.location.href = emailBtn.href;
+                return;
+            }
+            clearTimeout(copyTimer);
+            emailBtn.style.minWidth = `${Math.ceil(emailBtn.getBoundingClientRect().width)}px`;
+            emailBtn.textContent = '[copied to clipboard!]';
+            copyStatus.textContent = 'email address copied to clipboard';
+            copyTimer = setTimeout(() => {
+                emailBtn.textContent = `[${EMAIL}]`;
+                emailBtn.style.minWidth = '';
+                copyStatus.textContent = '';
+            }, 2000);
+        });
+
+        // Previews open on mouse hover, keyboard focus or tap, and close on
+        // Escape, blur or a tap elsewhere.
+        const NAV_HEIGHT = 64;
+        function initPreview(trigger, preview) {
+            const isOpen = () => preview.classList.contains('is-open');
+            const close = () => preview.classList.remove('is-open');
+            const open = () => {
+                // Drop below the text when there isn't room above it.
+                preview.classList.remove('is-below');
+                const top = preview.offsetParent.getBoundingClientRect().top;
+                const bottom = preview.offsetParent.getBoundingClientRect().bottom;
+                const needed = preview.offsetHeight + 24;
+                const fitsBelow = window.innerHeight - bottom >= needed;
+                preview.classList.toggle('is-below', top - NAV_HEIGHT < needed && fitsBelow);
+                preview.classList.add('is-open');
             };
+
+            let touch = false;
+            trigger.addEventListener('pointerdown', (e) => { touch = e.pointerType !== 'mouse'; });
+            trigger.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') open(); });
+            trigger.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') close(); });
+            trigger.addEventListener('focus', () => { if (trigger.matches(':focus-visible')) open(); });
+            trigger.addEventListener('blur', close);
+            trigger.addEventListener('click', (e) => {
+                const tapped = touch && e.detail > 0;
+                touch = false;
+                if (trigger.matches('a')) {
+                    // First tap previews the link, the second follows it.
+                    if (!tapped || isOpen()) return;
+                    e.preventDefault();
+                    open();
+                } else if (isOpen() && tapped) {
+                    close();
+                } else {
+                    open();
+                }
+            });
+            document.addEventListener('pointerdown', (e) => { if (!trigger.contains(e.target)) close(); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
         }
 
-        // [GitHub] hover preview: a contribution heatmap drawn from the same data
+        initPreview(document.querySelector('.fast-typist-trigger'), document.getElementById('typist-preview'));
+
+        // [github] preview: a contribution heatmap drawn from the same data
         // as the public GitHub profile (served by api/github-contributions.js).
         function renderGithubHeatmap(data) {
             const WEEKS = 21; // columns that fit the 330px card
@@ -382,7 +492,7 @@
             const legend = LEVEL_COLORS.map((color, i) =>
                 `<rect x="${246 + i * 10}" y="130" width="8" height="8" rx="1.5" fill="${color}"/>`).join('');
 
-            return `<svg viewBox="0 0 320 146" fill="none" xmlns="http://www.w3.org/2000/svg">
+            return `<svg role="img" aria-label="${yearTotal.toLocaleString('en-US')} GitHub contributions in ${year}" viewBox="0 0 320 146" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <text x="2" y="13" fill="#e6edf3" font-size="12" font-weight="600" ${FONT}>${yearTotal.toLocaleString('en-US')} contributions in ${year}</text>
                 <text x="318" y="13" fill="${MUTED}" font-size="9" text-anchor="end" ${FONT}>@jiayiihong25</text>
                 <rect x="1" y="22" width="318" height="100" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
@@ -395,20 +505,19 @@
         }
 
         const githubTrigger = document.querySelector('.github-trigger');
-        const githubPreview = githubTrigger && githubTrigger.querySelector('.github-preview');
-        if (githubPreview) {
-            fetch('/api/github-contributions')
-                .then(response => (response.ok ? response.json() : Promise.reject(response.status)))
-                .then(data => {
-                    githubPreview.innerHTML = renderGithubHeatmap(data);
-                    githubTrigger.classList.add('is-ready');
-                })
-                .catch(() => {
-                    // No data: the [GitHub] link still works, it just has no preview.
-                });
-        }
+        const githubPreview = document.getElementById('github-preview');
+        fetch('/api/github-contributions')
+            .then(response => (response.ok ? response.json() : Promise.reject(response.status)))
+            .then(data => {
+                githubPreview.innerHTML = renderGithubHeatmap(data);
+                githubTrigger.setAttribute('aria-describedby', 'github-preview');
+                initPreview(githubTrigger, githubPreview);
+            })
+            .catch(() => {
+                // No data: the [github] link still works, it just has no preview.
+            });
     </script>
-    <script src="script.js"></script>
+    <script src="script.js?v=20261231"></script>
 </body>
 
 </html>

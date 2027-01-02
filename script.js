@@ -5,6 +5,17 @@ const mountain = document.getElementById('mountain');
 
 let isMobile = window.innerWidth <= 768;
 let lastTime = performance.now();
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// Twinkle and meteor speeds are tuned per frame at 60fps; multiplying by
+// deltaTime / FRAME_MS keeps them the same on 120Hz screens.
+const FRAME_MS = 1000 / 60;
+
+// Canvas size in CSS pixels. canvas.width/height are device pixels, so use
+// these for all layout and drawing.
+let viewW = 0;
+let viewH = 0;
+let pixelRatio = 1;
 
 // Pre-rendered glow sprite for star glow effect.
 // Using a cached sprite + drawImage is drastically cheaper than calling
@@ -46,8 +57,8 @@ function getOrbitalCenter() {
     } else {
         // Fallback to center bottom if mountain not found (shifted up for mobile)
         orbitalCenter = {
-            x: canvas.width / 2,
-            y: canvas.height * (isMobile ? 0.6 : 0.85)
+            x: viewW / 2,
+            y: viewH * (isMobile ? 0.6 : 0.85)
         };
     }
     return orbitalCenter;
@@ -56,13 +67,23 @@ function getOrbitalCenter() {
 // Resizing a canvas clears it, so a paused sky needs one fresh frame.
 let needsRedraw = true;
 
-// Set canvas size to match window
+// Match the canvas to its CSS box, at device resolution so stars stay sharp
 function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    if (width === viewW && height === viewH && ratio === pixelRatio) return;
+
+    viewW = width;
+    viewH = height;
+    pixelRatio = ratio;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0); // draw in CSS pixels
     isMobile = window.innerWidth <= 768;
     invalidateOrbitalCenter();
     needsRedraw = true;
+    startSky();
 }
 
 // Star class
@@ -99,7 +120,7 @@ class Star {
         // Use random angle for even distribution around the center
         this.orbitalAngle = Math.random() * Math.PI * 2;
         // Use square root distribution for better spread (more stars at larger radii)
-        const maxRadius = Math.max(canvas.width, canvas.height) * 0.8;
+        const maxRadius = Math.max(viewW, viewH) * 0.8;
         this.orbitalRadius = Math.sqrt(Math.random()) * maxRadius + 50; // Minimum radius of 50px
         // Orbital speed - all orbit clockwise (right) at a slow pace
         this.orbitalSpeed = Math.random() * 0.00001 + 0.000020; // Slow clockwise orbit
@@ -127,7 +148,8 @@ class Star {
         }
 
         // Update brightness - slow twinkling
-        this.brightness += this.blinkSpeed * this.blinkDirection;
+        const step = deltaTime / FRAME_MS;
+        this.brightness += this.blinkSpeed * this.blinkDirection * step;
 
         // Reverse direction at boundaries
         if (this.brightness >= this.maxBrightness) {
@@ -145,7 +167,7 @@ class Star {
         }
 
         // Occasionally change blink speed for more natural variation (slower)
-        if (Math.random() > 0.995) {
+        if (Math.random() < 0.005 * step) {
             this.blinkSpeed = Math.random() * 0.003 + 0.001;
         }
 
@@ -198,7 +220,7 @@ class Meteor {
         // Spawn strictly from Left edge
         this.x = -Math.random() * 200 - 100; // Start off-screen Left
         // Y can be anywhere on screen
-        this.y = Math.random() * canvas.height;
+        this.y = Math.random() * viewH;
 
         this.length = Math.random() * 150 + 50; // Trail length
         this.speed = Math.random() * 4 + 6; // Speed
@@ -211,16 +233,17 @@ class Meteor {
         this.fadeIn = true;
     }
 
-    update() {
+    update(deltaTime) {
         if (!this.active) return;
+        const step = deltaTime / FRAME_MS;
 
         // Move meteor
-        this.x += Math.cos(this.angle) * this.speed;
-        this.y += Math.sin(this.angle) * this.speed;
+        this.x += Math.cos(this.angle) * this.speed * step;
+        this.y += Math.sin(this.angle) * this.speed * step;
 
         // Fade in/out
         if (this.fadeIn) {
-            this.opacity += 0.1;
+            this.opacity += 0.1 * step;
             if (this.opacity >= 1) {
                 this.opacity = 1;
                 this.fadeIn = false;
@@ -229,7 +252,7 @@ class Meteor {
 
         // Retire once the whole trail has left the screen (right or bottom
         // edge), otherwise it keeps being drawn off-screen for ~10+ seconds.
-        if (this.x - this.length > canvas.width || this.y - this.length > canvas.height) {
+        if (this.x - this.length > viewW || this.y - this.length > viewH) {
             this.active = false;
         }
     }
@@ -262,7 +285,7 @@ class Meteor {
         ctx.beginPath();
         ctx.arc(this.x, this.y, 1.5, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(220, 230, 255, ${this.opacity * 0.8})`;
-        ctx.shadowBlur = 6;
+        ctx.shadowBlur = 6 * pixelRatio; // shadows ignore the canvas transform
         ctx.shadowColor = `rgba(80, 120, 180, ${this.opacity * 0.5})`;
         ctx.fill();
         ctx.shadowBlur = 0;
@@ -299,7 +322,7 @@ function initializeStars() {
 function drawFrame(currentTime, deltaTime) {
     // Clear canvas with dark background
     ctx.fillStyle = '#0a0a0f';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, viewW, viewH);
 
     // Update and draw all stars
     const starCenter = getOrbitalCenter();
@@ -307,6 +330,11 @@ function drawFrame(currentTime, deltaTime) {
         star.update(deltaTime, starCenter);
         star.draw();
     });
+
+    if (reducedMotion.matches) {
+        meteors.length = 0;
+        return;
+    }
 
     // --- METEOR SHOWER LOGIC ---
     // Check cycle
@@ -333,7 +361,7 @@ function drawFrame(currentTime, deltaTime) {
     // Update and draw meteors
     for (let i = meteors.length - 1; i >= 0; i--) {
         const m = meteors[i];
-        m.update();
+        m.update(deltaTime);
         m.draw();
         if (!m.active) {
             meteors.splice(i, 1);
@@ -345,13 +373,25 @@ function drawFrame(currentTime, deltaTime) {
 // stars don't visibly freeze while the 0.6s blur transition is still running.
 const SKY_BLUR_SETTLE_MS = 700;
 let skyHiddenSince = null;
+let skyFrame = null;
+
+// (Re)start the loop. With reduced motion this draws a single still frame.
+function startSky() {
+    cancelAnimationFrame(skyFrame);
+    skyFrame = requestAnimationFrame(animate);
+}
 
 // Animation loop
 function animate(currentTime) {
     // Cap deltaTime to prevent huge jumps when tab becomes visible again
     // This prevents stars from clumping when switching tabs
-    const deltaTime = Math.min(currentTime - lastTime, 100);
+    const deltaTime = Math.max(0, Math.min(currentTime - lastTime, 100));
     lastTime = currentTime;
+
+    if (reducedMotion.matches) {
+        drawFrame(currentTime, 0);
+        return;
+    }
 
     // Once the homepage work section is showing, the whole sky sits under a
     // blur(10px) + brightness filter; redrawing it every frame just makes the
@@ -367,20 +407,29 @@ function animate(currentTime) {
         needsRedraw = false;
     }
 
-    requestAnimationFrame(animate);
+    skyFrame = requestAnimationFrame(animate);
 }
 
 if (canvas && ctx) {
+    // Large viewport height: always covers the screen and doesn't change when
+    // a mobile URL bar collapses. Browsers without lvh keep the CSS 100%.
+    canvas.style.height = '100lvh';
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
     if (mountain) {
         // The rect is only final once the image has loaded (height: auto) and
         // after any breakpoint transform transition finishes.
-        mountain.addEventListener('load', invalidateOrbitalCenter);
-        mountain.addEventListener('transitionend', invalidateOrbitalCenter);
+        const recenter = () => {
+            invalidateOrbitalCenter();
+            if (reducedMotion.matches) startSky();
+        };
+        mountain.addEventListener('load', recenter);
+        mountain.addEventListener('transitionend', (e) => {
+            if (e.propertyName === 'transform') recenter(); // not the blur filter
+        });
     }
     initializeStars();
-    requestAnimationFrame(animate);
+    reducedMotion.addEventListener('change', startSky);
 }
 
 // Master Case Study TOC ScrollSpy System & Reading Progress Bar
@@ -395,22 +444,50 @@ function initCaseStudyScrollSpy() {
     if (!progressBar) {
         progressBar = document.createElement('div');
         progressBar.className = 'reading-progress-bar';
+        progressBar.setAttribute('aria-hidden', 'true');
         document.body.appendChild(progressBar);
     }
 
     let isClickScrolling = false;
-    let clickTimeout = null;
+
+    let activeId = null;
 
     function setActiveLink(targetId) {
+        if (targetId === activeId) return;
+        activeId = targetId;
         navLinks.forEach(link => {
-            const href = link.getAttribute('href');
-            if (href === '#' + targetId) {
-                link.classList.add('active');
+            const isActive = link.getAttribute('href') === '#' + targetId;
+            link.classList.toggle('active', isActive);
+            if (isActive) {
+                link.setAttribute('aria-current', 'true');
+                centerInStrip(link);
             } else {
-                link.classList.remove('active');
+                link.removeAttribute('aria-current');
             }
         });
     }
+
+    // On small screens the TOC is a horizontal strip. Scroll only the strip
+    // (scrollIntoView would move the page too).
+    function centerInStrip(link) {
+        const strip = link.closest('.sticky-toc');
+        if (!strip || strip.scrollWidth <= strip.clientWidth) return;
+        const linkRect = link.getBoundingClientRect();
+        const offset = linkRect.left - strip.getBoundingClientRect().left - (strip.clientWidth - linkRect.width) / 2;
+        strip.scrollTo({ left: strip.scrollLeft + offset, behavior: scrollBehavior() });
+    }
+
+    // 'instant', not 'auto': auto would defer to the CSS scroll-behavior
+    function scrollBehavior() {
+        return reducedMotion.matches ? 'instant' : 'smooth';
+    }
+
+    // A clicked link stays active until the visitor scrolls for themselves:
+    // short sections can land above the focal line, which would otherwise
+    // highlight the next one.
+    ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(type => {
+        window.addEventListener(type, () => { isClickScrolling = false; }, { passive: true });
+    });
 
     // Direct click handler for instant UI update + smooth scroll
     navLinks.forEach(link => {
@@ -422,21 +499,21 @@ function initCaseStudyScrollSpy() {
                 if (targetSection) {
                     e.preventDefault();
                     isClickScrolling = true;
-                    if (clickTimeout) clearTimeout(clickTimeout);
 
                     // Instantly illuminate clicked section in TOC
                     setActiveLink(targetId);
 
-                    // Smooth scroll to target section with offset for fixed nav
-                    const yOffset = -90;
-                    const y = targetSection.getBoundingClientRect().top + window.pageYOffset + yOffset;
-                    window.scrollTo({ top: y, behavior: 'smooth' });
+                    // preventDefault skips the hash and focus move, so do both here
+                    history.replaceState(history.state, '', href);
+                    targetSection.tabIndex = -1;
+                    targetSection.style.outline = 'none';
+                    targetSection.focus({ preventScroll: true });
 
-                    // Release click lock after smooth scroll settles
-                    clickTimeout = setTimeout(() => {
-                        isClickScrolling = false;
-                        updateActive();
-                    }, 800);
+                    // Scroll to target section with offset for the fixed nav
+                    // (plus the sticky TOC strip on small screens)
+                    const yOffset = window.matchMedia('(max-width: 900px)').matches ? -120 : -90;
+                    const y = targetSection.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                    window.scrollTo({ top: y, behavior: scrollBehavior() });
                 }
             }
         });
@@ -584,9 +661,15 @@ function initCustomCursor() {
         if (rafId === null) rafId = requestAnimationFrame(render);
     }, { passive: true });
 
-    document.addEventListener('mouseleave', () => {
+    function hideFollower() {
         follower.classList.add('is-hidden');
-    });
+        setHoverTarget(null);
+    }
+
+    document.addEventListener('mouseleave', hideFollower);
+    // Clicking a card leaves the page mid-hover; reset so that Back (bfcache)
+    // doesn't restore an expanded badge.
+    window.addEventListener('pagehide', hideFollower);
 
     document.addEventListener('mouseenter', () => {
         if (isInitialized) {
@@ -594,62 +677,39 @@ function initCustomCursor() {
         }
     });
 
-    const workSelector = '.featured-card:not(.is-locked), [data-cursor-work]';
+    const workSelector = '.featured-card:not(.is-locked), .compact-row, [data-cursor-work]';
     const linkSelector = 'a, button, .jiayi-text';
 
-    document.addEventListener('pointerover', (e) => {
-        const workTarget = e.target.closest(workSelector);
-        if (workTarget) {
-            isExpanded = true;
-            follower.classList.add('is-expanded');
-            follower.classList.remove('is-hovering-link');
-            const customText = workTarget.getAttribute('data-cursor-text') || 'view work';
-            if (textEl) textEl.textContent = customText;
-            return;
+    // pointerover fires for every element entered, so the state always comes
+    // from what is under the pointer now and can't get stuck.
+    function setHoverTarget(target) {
+        const workTarget = target && target.closest(workSelector);
+        isExpanded = Boolean(workTarget);
+        follower.classList.toggle('is-expanded', isExpanded);
+        follower.classList.toggle('is-hovering-link', Boolean(!workTarget && target && target.closest(linkSelector)));
+        if (workTarget && textEl) {
+            textEl.textContent = workTarget.getAttribute('data-cursor-text') || 'view work';
         }
+    }
 
-        const linkTarget = e.target.closest(linkSelector);
-        if (linkTarget && !isExpanded) {
-            follower.classList.add('is-hovering-link');
-        }
-    });
-
-    document.addEventListener('pointerout', (e) => {
-        const workTarget = e.target.closest(workSelector);
-        if (workTarget) {
-            const nextWorkTarget = e.relatedTarget ? e.relatedTarget.closest(workSelector) : null;
-            if (!nextWorkTarget) {
-                isExpanded = false;
-                follower.classList.remove('is-expanded');
-                if (textEl) textEl.textContent = 'view work';
-            } else {
-                const customText = nextWorkTarget.getAttribute('data-cursor-text') || 'view work';
-                if (textEl) textEl.textContent = customText;
-            }
-        }
-
-        const linkTarget = e.target.closest(linkSelector);
-        if (linkTarget) {
-            const nextLinkTarget = e.relatedTarget ? e.relatedTarget.closest(linkSelector) : null;
-            if (!nextLinkTarget) {
-                follower.classList.remove('is-hovering-link');
-            }
-        }
-    });
+    document.addEventListener('pointerover', (e) => setHoverTarget(e.target));
 }
 
 // Homepage cover videos are preload="none" (no autoplay attribute), so none of
 // them download until they are about to scroll into view. Offscreen ones are
-// paused so only visible videos spend time decoding.
+// paused so only visible videos spend time decoding. Case-study videos opt in
+// with data-autoplay. Reduced motion keeps the poster.
 function initCoverVideos() {
-    const videos = document.querySelectorAll('.featured-card-img-wrapper video');
+    const videos = document.querySelectorAll('.featured-card-img-wrapper video, video[data-autoplay]');
     if (!videos.length) return;
 
     const visible = new Set();
+    const userPaused = new Set(); // paused through the video's own controls
     const gestures = ['pointerdown', 'keydown', 'touchstart'];
     let retryArmed = false;
 
     function tryPlay(video) {
+        if (reducedMotion.matches || userPaused.has(video)) return;
         const playPromise = video.play();
         if (playPromise !== undefined) {
             playPromise.catch(armRetry);
@@ -671,7 +731,17 @@ function initCoverVideos() {
         visible.forEach(tryPlay);
     }
 
-    videos.forEach(video => { video.muted = true; });
+    videos.forEach(video => {
+        video.muted = true;
+        video.addEventListener('play', () => userPaused.delete(video));
+        video.addEventListener('pause', () => {
+            if (video.controls && visible.has(video) && !reducedMotion.matches) userPaused.add(video);
+        });
+    });
+
+    reducedMotion.addEventListener('change', () => {
+        visible.forEach(video => reducedMotion.matches ? video.pause() : tryPlay(video));
+    });
 
     if (!('IntersectionObserver' in window)) {
         videos.forEach(video => {

@@ -3,13 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Strava — Jia Yi Hong</title>
+    <title>Strava concept – Jia Yi Hong</title>
+    <meta name="description" content="A self-directed Strava concept: a social loop for the 15 minutes before a workout, when intermittent users decide to skip.">
+    <meta name="theme-color" content="#0a0a0f">
+    <link rel="canonical" href="https://www.jiayihong.ca/strava-case-study.html">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Jia Yi Hong">
+    <meta property="og:title" content="Strava concept – Jia Yi Hong">
+    <meta property="og:description" content="A self-directed Strava concept: a social loop for the 15 minutes before a workout, when intermittent users decide to skip.">
+    <meta property="og:url" content="https://www.jiayihong.ca/strava-case-study.html">
+    <meta property="og:image" content="https://www.jiayihong.ca/images/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jia Yi Hong, product designer and growth">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261231">
 </head>
 <body>
+    <a href="#main" class="skip-link">skip to content</a>
     <header class="global-nav">
         <a href="index.html" class="nav-brand">jiayi.</a>
         <nav>
@@ -20,15 +36,15 @@
         </nav>
     </header>
 
-    <canvas id="star-canvas"></canvas>
-    <img src="images/background_gradient.svg" id="background-gradient" alt="Background Gradient">
+    <canvas id="star-canvas" aria-hidden="true"></canvas>
+    <img src="images/background_gradient.svg" id="background-gradient" alt="">
 
     <div class="case-study-wrapper">
         <div class="case-study-layout">
             <!-- Pinned Sticky TOC Sidebar -->
             <aside class="sticky-toc-container">
                 <a href="index.html#work" class="toc-back-link">← all work</a>
-                <nav class="sticky-toc">
+                <nav class="sticky-toc" aria-label="On this page">
                     <a href="#context" class="toc-link active"><span class="toc-num">01</span> context</a>
                     <a href="#problem" class="toc-link"><span class="toc-num">02</span> problem</a>
                     <a href="#process" class="toc-link"><span class="toc-num">03</span> process</a>
@@ -38,10 +54,10 @@
             </aside>
 
             <!-- Main Case Study Content -->
-            <main class="case-study-main">
+            <main id="main" class="case-study-main">
                 <header class="case-hero">
                     <h1 class="case-title">Strava: The Pre-Activity Social Tool</h1>
-                    <p class="case-subtitle">Gamifying the pre-activity experience for intermittent Strava users to overcome the mental activation barrier and avoid skipping planned workouts.</p>
+                    <p class="case-subtitle">A self-directed concept that helps intermittent Strava users get through the 15 minutes before a workout, when they're most likely to skip.</p>
                     <div class="case-meta-grid">
                         <div class="meta-col">
                             <span class="meta-label">Role</span>
@@ -53,7 +69,7 @@
                         </div>
                         <div class="meta-col">
                             <span class="meta-label">Context</span>
-                            <span class="meta-val">Self-Directed Product Strategy</span>
+                            <span class="meta-val">Self-Directed Concept</span>
                         </div>
                         <div class="meta-col">
                             <span class="meta-label">Deliverables</span>
@@ -64,41 +80,41 @@
                     <!-- Outcome-First Summary Box -->
                     <div class="hero-outcome-box">
                         <div class="outcome-tag">⚡ Key Outcome</div>
-                        <div class="outcome-statement">Designed a 4-part social accountability loop embedded in the Record tab, validating a one-tap start flow tested with 8 lapsed users that reduced pre-activity dropoff and accelerated workout initiation.</div>
+                        <div class="outcome-statement">Designed a 4-part social accountability loop for the Record tab and tested its one-tap start flow with 8 lapsed users. It’s a concept, so it hasn’t shipped.</div>
                     </div>
                 </header>
 
-                <div class="cover-image-container" style="margin-bottom: 48px;">
-                    <img src="images/strava.jpg" alt="Strava Pre-Activity Tool Cover" class="case-img" style="margin: 0;">
-                </div>
+                <figure class="case-cover">
+                    <img src="images/strava.webp" alt="Strava logo in white on orange, surrounded by line icons of shoes, bikes, skis and dumbbells" class="case-img" width="832" height="406">
+                    <figcaption class="case-caption">A self-directed concept. Not made for, or affiliated with, Strava.</figcaption>
+                </figure>
 
                 <!-- 01 Context -->
                 <section id="context" class="case-section">
                     <div class="section-tag">01 Context</div>
-                    <h2 class="section-heading">Background & Opportunity</h2>
+                    <h2 class="section-heading">Strava celebrates the finish. The hard part is starting.</h2>
                     <div class="section-body">
-                        <p>The energy required to transition from a resting state to a workout-ready state represents a significant friction point for Strava’s largest user segment: the intermittent user. Unlike running fanatics who are intrinsically motivated by established rigid habit loops, intermittent users possess the intent to exercise (evidenced by downloading Strava), but frequently fail at the point of execution due to immediate distractions or low activation energy.</p>
-                        <p>Currently, Strava caters primarily to the post-activity flex, leaving the intermittent user alone during the most difficult part of the journey: the critical 15-minute preparation window where they are most likely to abandon their intent entirely.</p>
-                        <a href="https://www.figma.com/deck/3zCdHVC39BElW5TV5BEj62" target="_blank" class="figma-button">View Figma Presentation ↗</a>
+                        <p>Intermittent users downloaded Strava, so the intent to exercise is there. They just don't have the habit yet. Strava caters mostly to the post-activity flex, which leaves them alone in the 15 minutes before a workout, when they're most likely to skip.</p>
+                        <a href="https://www.figma.com/deck/3zCdHVC39BElW5TV5BEj62" target="_blank" rel="noopener noreferrer" class="figma-button">View Figma Presentation ↗</a>
                     </div>
                 </section>
 
                 <!-- 02 Problem -->
                 <section id="problem" class="case-section">
                     <div class="section-tag">02 Problem</div>
-                    <h2 class="section-heading">The Core Friction</h2>
+                    <h2 class="section-heading">Staying silent before a workout costs Strava</h2>
                     <div class="section-body">
                         <div class="section-card">
-                            <h3 style="color: white; margin-bottom: 8px; font-size: 16px;">1. Barrier to Retention</h3>
-                            <p style="margin-bottom: 0;">When the app only supports the finish line, users associate Strava with the pressure of being a perfect athlete. For intermittent users, the app becomes a negative reminder of failed plans, causing eventual churn.</p>
+                            <h3 class="card-heading">1. The app becomes a reminder of failed plans</h3>
+                            <p>When the app only supports the finish line, it can feel like pressure to be a perfect athlete. Some users may delete it to avoid the guilt.</p>
                         </div>
                         <div class="section-card">
-                            <h3 style="color: white; margin-bottom: 8px; font-size: 16px;">2. Mission Alignment Gap</h3>
-                            <p style="margin-bottom: 0;">Strava aims to connect athletes to what motivates them, but offers zero support during the hardest 15 minutes of workout prep.</p>
+                            <h3 class="card-heading">2. It misses its own mission</h3>
+                            <p>Strava aims to connect athletes to what motivates them, but offers no support when motivation is lowest.</p>
                         </div>
                         <div class="section-card">
-                            <h3 style="color: white; margin-bottom: 8px; font-size: 16px;">3. Losing the Battle for Attention</h3>
-                            <p style="margin-bottom: 0;">In the 15 minutes before a workout, Strava is in direct competition with social media and passive phone entertainment. Remaining silent lets low-effort distractions win.</p>
+                            <h3 class="card-heading">3. Social media wins the 15 minutes</h3>
+                            <p>Strava competes with the couch and the feed. Saying nothing lets them win.</p>
                         </div>
                     </div>
                 </section>
@@ -106,36 +122,42 @@
                 <!-- 03 Process -->
                 <section id="process" class="case-section">
                     <div class="section-tag">03 Process</div>
-                    <h2 class="section-heading">Research & Insights</h2>
+                    <h2 class="section-heading">Knowing a friend is waiting gets people moving</h2>
                     <div class="section-body">
-                        <p>We conducted user interviews with intermittent athletes aged 18–34 to identify why planned workouts fell through:</p>
+                        <p>I interviewed intermittent athletes aged 18–34 about why planned workouts fell through. They had time, equipment and access. The barrier was motivation, not logistics.</p>
                         <div class="section-card">
-                            <p><strong>• Motivation & Mental Hurdle:</strong> Skipping was decided well before the workout window, driven by passive phone use. Knowing a specific friend was actively getting ready or waiting was the one consistent override.</p>
-                            <p><strong>• Physical Preparation Threshold:</strong> Once participants began physically lacing up their shoes, they followed through. The decision to skip forms before any physical action occurs.</p>
+                            <p><strong>A named friend was the one consistent override.</strong> Knowing a specific person was getting ready, or waiting on them, was enough to push through. Nobody cited app notifications or streaks as meaningful motivation.</p>
+                            <p><strong>The decision to skip comes early.</strong> Once people started getting ready, they almost always followed through.</p>
                         </div>
+                        <p>So every signal comes from a friend, before the shoes go on. That also told me what to leave out:</p>
+                        <ul class="section-list">
+                            <li><strong>Not a scheduling, gear or weather tool.</strong> Logistics weren't what stopped people.</li>
+                            <li><strong>Not a replacement for the Record tab.</strong> Recording stays as it is.</li>
+                            <li><strong>Not for highly consistent athletes.</strong> They already have the habit.</li>
+                        </ul>
                     </div>
                 </section>
 
                 <!-- 04 Solution -->
                 <section id="solution" class="case-section">
                     <div class="section-tag">04 Solution</div>
-                    <h2 class="section-heading">The 4-Part Social Accountability Loop</h2>
+                    <h2 class="section-heading">Four steps from “maybe later” to pressing Start</h2>
                     <div class="section-body">
                         <div class="section-card">
-                            <h3 style="color: white; margin-bottom: 6px;">1. Lacing Up Notification</h3>
-                            <p>When a friend toggles "Lacing Up," connections receive a high-priority trigger inviting them off whatever they're doing and into Strava.</p>
+                            <h3 class="card-heading">1. Lacing Up notification</h3>
+                            <p>A friend toggles "Lacing Up" and their connections get a push notification.</p>
                         </div>
                         <div class="section-card">
-                            <h3 style="color: white; margin-bottom: 6px;">2. "Waiting on You" Escalation Ping</h3>
-                            <p>If unconfirmed within 5 minutes, an ambient notification activates social peer accountability.</p>
+                            <h3 class="card-heading">2. "Waiting on You" ping</h3>
+                            <p>If there's no reply within 5 minutes, a second, more personal notification says who's waiting.</p>
                         </div>
                         <div class="section-card">
-                            <h3 style="color: white; margin-bottom: 6px;">3. Lacing Up Full-Screen Commitment</h3>
-                            <p>One-tap "I'm Getting Ready!" action with a live Group Status bar showing who is preparing.</p>
+                            <h3 class="card-heading">3. One-tap commitment</h3>
+                            <p>Either notification opens a full-screen prompt: "I'm Getting Ready!" or "Not this time." A Group Status bar shows who's already preparing.</p>
                         </div>
                         <div class="section-card">
-                            <h3 style="color: white; margin-bottom: 6px;">4. Live Ready Room Module</h3>
-                            <p>Persistent real-time module on the Record tab displaying elapsed friend readiness to push the final step to pressing START.</p>
+                            <h3 class="card-heading">4. Live Ready Room</h3>
+                            <p>A module on the Record tab shows each friend's state and elapsed time.</p>
                         </div>
                     </div>
                 </section>
@@ -143,19 +165,27 @@
                 <!-- 05 Outcome -->
                 <section id="outcome" class="case-section">
                     <div class="section-tag">05 Outcome</div>
-                    <h2 class="section-heading">Validation & Rollout Strategy</h2>
+                    <h2 class="section-heading">Each rollout stage has to earn the next one</h2>
                     <div class="section-body">
-                        <p>A multi-stage rollout framework targeted a 10% increase in weekly workout consistency among intermittent segments while protecting core activity tracking workflows.</p>
+                        <p>These are the exit criteria I set. They're targets, not results:</p>
+                        <ul class="section-list">
+                            <li><strong>Month 1, internal testing.</strong> 5 days in a row with no crashes or bugs.</li>
+                            <li><strong>Month 2, beta with 2–3 communities.</strong> At least 1 in 4 users who open the app tap "I'm Getting Ready."</li>
+                            <li><strong>Month 3, A/B test with 10% of users.</strong> Engagement rises with no spike in uninstalls or muted notifications.</li>
+                            <li><strong>Month 5, half of all users.</strong> Intermittent users work out 10% more often on average.</li>
+                            <li><strong>Month 6, full launch.</strong> Every earlier target still holds.</li>
+                        </ul>
+                        <p>The lesson I kept from the interviews: making a workout easier to plan won't help someone who doesn't feel like going. Whether a ping does is still unproven, which is what the month 3 test is for.</p>
                     </div>
                 </section>
 
                 <!-- Previous / Next Study Pagination -->
-                <nav class="study-pagination">
+                <nav class="study-pagination" aria-label="More case studies">
                     <a href="wundr-case-study.html" class="pagination-btn">
                         <span class="pagination-label">← Previous Case Study</span>
                         <span class="pagination-title">Wundr</span>
                     </a>
-                    <a href="bucket-case-study.html" class="pagination-btn" style="text-align: right;">
+                    <a href="bucket-case-study.html" class="pagination-btn is-next">
                         <span class="pagination-label">Next Case Study →</span>
                         <span class="pagination-title">Buckets</span>
                     </a>
@@ -164,6 +194,16 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <footer class="site-footer">
+        <p>thanks for scrolling. let's talk.</p>
+        <nav aria-label="Contact">
+            <a href="mailto:jiayihong52@gmail.com">[email]</a>
+            <a href="https://www.linkedin.com/in/jiayiihong/" target="_blank" rel="noopener noreferrer">[linkedin]</a>
+            <a href="https://x.com/jiayiihong" target="_blank" rel="noopener noreferrer">[x]</a>
+            <a href="https://github.com/jiayiihong25" target="_blank" rel="noopener noreferrer">[github]</a>
+        </nav>
+    </footer>
+
+    <script src="script.js?v=20261231"></script>
 </body>
 </html>
