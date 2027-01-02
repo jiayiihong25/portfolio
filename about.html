@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>About – Jia Yi Hong</title>
     <meta name="description" content="Jiayi designs, builds and grows consumer software: building Plover, competing in case competitions and designing posters for student clubs at Western.">
     <meta name="theme-color" content="#0a0a0f">
@@ -20,40 +20,15 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Jia Yi Hong, portfolio">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,600&family=Manrope:wght@500;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261231">
+    <link rel="stylesheet" href="styles.css?v=20270101">
+    <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/eb-garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
     <style>
-        #star-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        #background-gradient {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        /* Specific Styles for About Page */
         .page-container {
             position: relative;
             z-index: 10;
-            width: 90%;
-            max-width: 1000px;
+            width: min(1000px, 100% - 2 * var(--gutter));
             min-height: 100vh;
             min-height: 100svh;
             margin: 0 auto;
@@ -70,13 +45,12 @@
             /* Above the photos, so an open preview is never covered by them */
             position: relative;
             z-index: 1;
-            color: rgba(214, 220, 230, 0.88);
-            font-family: "Manrope", sans-serif;
-            font-weight: 500;
-            font-size: 15px;
-            line-height: 1.65;
-            backdrop-filter: blur(2px);
             padding: 20px;
+            font-size: var(--fs-body);
+            font-weight: 500;
+            line-height: 1.65;
+            color: rgba(214, 220, 230, 0.88);
+            backdrop-filter: blur(2px);
         }
 
         .about-text h1 {
@@ -88,16 +62,30 @@
             margin-top: 20px;
         }
 
-        .about-text p a {
+        .about-text p a,
+        .fast-typist-trigger {
+            position: relative;
             color: rgba(235, 240, 255, 0.95);
-            text-decoration: underline;
-            text-decoration-color: rgba(203, 209, 220, 0.5);
+            text-decoration: underline rgba(203, 209, 220, 0.5);
             text-underline-offset: 3px;
-            transition: color 0.3s ease;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
         }
 
-        .about-text p a:hover {
-            color: #ffffff;
+        .fast-typist-trigger {
+            font: inherit;
+            font-weight: 700;
+            background: none;
+            border: 0;
+            text-decoration-style: dotted;
+            cursor: pointer;
+        }
+
+        /* A finger-sized target that doesn't push the lines of text apart */
+        .about-text p a::after,
+        .fast-typist-trigger::after {
+            content: "";
+            position: absolute;
+            inset: -12px -6px;
         }
 
         .about-links {
@@ -114,33 +102,10 @@
             transition: color 0.3s ease, text-shadow 0.3s ease;
         }
 
-        .about-btn:hover {
-            color: white;
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
-        }
-
         .about-text .back-link {
             margin-top: 28px;
-            font-size: 15px;
+            font-size: var(--fs-body);
             color: rgba(235, 240, 255, 0.95);
-        }
-
-        .fast-typist-trigger {
-            font: inherit;
-            font-weight: 700;
-            color: rgba(235, 240, 255, 0.95);
-            background: none;
-            border: 0;
-            padding: 0;
-            text-decoration: underline dotted rgba(203, 209, 220, 0.6);
-            text-underline-offset: 3px;
-            cursor: pointer;
-            transition: color 0.3s ease, text-shadow 0.3s ease;
-        }
-
-        .fast-typist-trigger:hover {
-            color: #ffffff;
-            text-shadow: 0 0 12px rgba(255, 255, 255, 0.8), 0 0 24px rgba(255, 255, 255, 0.4);
         }
 
         /* Previews: opened by hover, keyboard focus or tap (see script below).
@@ -202,13 +167,12 @@
         }
 
         .typist-preview {
-            background: rgba(15, 20, 30, 0.85);
+            width: 260px;
             padding: 6px;
+            background: rgba(15, 20, 30, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 10px;
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 15px rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            width: 260px;
         }
 
         .typist-preview img {
@@ -218,20 +182,13 @@
             border-radius: 6px;
         }
 
-        /* Landscape phones: small enough to fit above the text */
-        @media (max-height: 480px) {
-            .typist-preview {
-                width: 120px;
-            }
-        }
-
         .github-preview {
+            width: 330px;
+            padding: 14px 16px 12px;
             background: #0d1117;
-            padding: 14px 16px 12px 16px;
+            border: 1px solid #30363d;
             border-radius: 8px;
             box-shadow: 0 16px 36px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.12);
-            border: 1px solid #30363d;
-            width: 330px;
         }
 
         .github-preview svg {
@@ -240,81 +197,119 @@
             display: block;
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            .preview,
-            .about-photo {
-                transition: none;
-            }
-        }
-
         .photo-container {
-            width: 300px;
-            height: 400px;
             flex-shrink: 0;
             position: relative;
             isolation: isolate;
+            width: min(300px, 72vw, 54svh);
+            aspect-ratio: 3 / 4;
         }
 
         .about-photo {
             position: absolute;
-            width: 220px;
+            width: 73.3%;
             height: auto;
             border-radius: 8px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
             transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            cursor: pointer;
         }
 
         #photo-casual {
             top: 0;
             right: 0;
             transform: rotate(5deg);
-            z-index: 1;
         }
 
         #photo-professional {
             bottom: 0;
             left: 0;
             transform: rotate(-5deg);
+            z-index: 1;
+        }
+
+        #photo-casual.is-front {
             z-index: 2;
         }
 
-        .about-photo:hover {
-            transform: scale(1.05) rotate(0deg) !important;
-            z-index: 100 !important;
+        @media (hover: hover) {
+            .about-text p a:hover,
+            .fast-typist-trigger:hover {
+                color: white;
+            }
+
+            .fast-typist-trigger:hover {
+                text-shadow: 0 0 12px rgba(255, 255, 255, 0.8), 0 0 24px rgba(255, 255, 255, 0.4);
+            }
+
+            .about-btn:hover {
+                color: white;
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            }
+
+            .photo-container .about-photo:hover {
+                transform: scale(1.05);
+            }
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 900px), (max-height: 500px) {
+            .page-container {
+                gap: 32px;
+                padding: calc(var(--nav-h) + 24px) 0 48px;
+            }
+
+            .about-text {
+                padding: 0;
+                backdrop-filter: none;
+            }
+
+            .about-links {
+                margin: 12px -11px 0;
+                gap: 0;
+            }
+
+            .about-btn {
+                display: inline-flex;
+                align-items: center;
+                min-height: 44px;
+                padding: 0 11px;
+            }
+
+            .about-text .back-link {
+                margin-top: 8px;
+            }
+
+            /* The links above hang 11px past the text */
+            .about-links .preview {
+                left: 11px;
+            }
+        }
+
+        @media (max-width: 768px) and (min-height: 501px) {
             .page-container {
                 flex-direction: column;
-                gap: 20px;
-                padding: 100px 0 60px;
-            }
-
-            .photo-container {
-                width: 250px;
-                height: 350px;
-            }
-
-            .about-photo {
-                width: 180px;
             }
 
             .about-text {
                 flex: none;
-                max-width: 100%;
-                padding: 10px;
+                max-width: 560px;
             }
         }
 
-        @media (max-width: 480px) {
-            .photo-container {
-                width: 200px;
-                height: 280px;
+        /* Landscape phones */
+        @media (max-height: 500px) {
+            .page-container {
+                align-items: flex-start;
             }
 
-            .about-photo {
-                width: 150px;
+            .photo-container {
+                position: sticky;
+                top: 24px;
+                margin-top: 8px;
+            }
+
+            /* small enough to fit above the text */
+            .typist-preview {
+                width: 120px;
             }
         }
     </style>
@@ -336,7 +331,7 @@
 
     <main id="main" class="page-container">
         <div class="photo-container">
-            <img src="images/jiayi-casual.webp" id="photo-casual" class="about-photo" width="700" height="933"
+            <img src="images/jiayi-casual.webp" id="photo-casual" class="about-photo" width="540" height="720"
                 alt="Jiayi in a museum gallery, looking up at a large gold-framed painting">
             <img src="images/jiayi-professional.webp" id="photo-professional" class="about-photo" width="700"
                 height="1050" alt="Portrait of Jiayi smiling in a black suit and white shirt, in front of a stone wall">
@@ -364,15 +359,13 @@
         <p>thanks for scrolling. let's talk.</p>
     </footer>
 
-    <!-- Inline script for page specific logic -->
-    <script>
-        const casual = document.getElementById('photo-casual');
-        const professional = document.getElementById('photo-professional');
-        if (casual && professional) {
-            const bringToFront = (el, other) => { el.style.zIndex = '3'; other.style.zIndex = '1'; };
-            casual.addEventListener('mouseenter', () => bringToFront(casual, professional));
-            professional.addEventListener('mouseenter', () => bringToFront(professional, casual));
-        }
+    <script type="module">
+        // The photo last hovered or tapped stays in front
+        const photos = document.querySelector('.photo-container');
+        photos.addEventListener('pointerover', (e) => {
+            if (!e.target.matches('.about-photo')) return;
+            document.getElementById('photo-casual').classList.toggle('is-front', e.target.id === 'photo-casual');
+        });
 
         // Clicking the address copies it. Without clipboard access it stays a mailto link.
         const EMAIL = 'jiayihong52@gmail.com';
@@ -408,8 +401,7 @@
             const open = () => {
                 // Drop below the text when there isn't room above it.
                 preview.classList.remove('is-below');
-                const top = preview.offsetParent.getBoundingClientRect().top;
-                const bottom = preview.offsetParent.getBoundingClientRect().bottom;
+                const { top, bottom } = preview.offsetParent.getBoundingClientRect();
                 const needed = preview.offsetHeight + 24;
                 const fitsBelow = window.innerHeight - bottom >= needed;
                 preview.classList.toggle('is-below', top - NAV_HEIGHT < needed && fitsBelow);
@@ -517,7 +509,7 @@
                 // No data: the [github] link still works, it just has no preview.
             });
     </script>
-    <script src="script.js?v=20261231"></script>
+    <script src="script.js?v=20270101"></script>
 </body>
 
 </html>
